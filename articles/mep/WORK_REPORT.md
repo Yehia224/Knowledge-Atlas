@@ -25,4 +25,4 @@ No confirmed external source conflict discovered in this limited review. Potenti
 ## Outputs and checks
 - articles/mep.html: article, original schematic visuals, source links, existing node links, practical examples.
 - articles/mep/WORK_REPORT.md: this record.
-- Homepage link to be added after article creation. Verify repository readback and existing node target IDs. Live browser rendering and deployment not established by file checks; owner review pending.
+- Homepage learning section links to articles/mep.html. All 19 distinct linked Atlas node IDs matched the current dataset; corrected coordination activity link and clarified power-supply arrow. Repository files read back. Live browser rendering and deployment not established by file checks; owner review pending.
