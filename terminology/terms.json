@@ -491,6 +491,71 @@
       ],
       "labels": [],
       "status": "working definition; source-scoped; pending owner review"
+    },
+    {
+      "slug": "visual-hierarchy",
+      "term": "Visual Hierarchy",
+      "definition": "The organization of visual elements to communicate their intended relative importance.",
+      "explanation": "ترتيب الأهمية اللي التصميم بيوصلها للعين. ممكن أهم معلومة في المحتوى تظهر صغيرة، وساعتها الترتيب البصري مش موافق للهدف.",
+      "example": "An event title more prominent than its venue.",
+      "scope": "A visual design principle or achieved visual ordering depending on usage. Not a guarantee of a fixed eye movement sequence.",
+      "related": [
+        "principle",
+        "composition",
+        "layout"
+      ],
+      "id": "TERM-VISUAL-HIERARCHY",
+      "sources": [
+        [
+          "NN/g — Visual Hierarchy in UX",
+          "https://www.nngroup.com/articles/visual-hierarchy-ux-definition/"
+        ]
+      ],
+      "labels": [],
+      "status": "working definition; source-scoped; pending owner review"
+    },
+    {
+      "slug": "contrast",
+      "term": "Contrast",
+      "definition": "A perceptible difference between visual elements or between an element and its surroundings.",
+      "explanation": "الفرق الملحوظ بين حاجتين؛ ممكن يكون في الحجم أو اللون أو سمك الكتابة. مش لازم يكون فرق لون.",
+      "example": "Large title alongside small supporting text.",
+      "scope": "Visual design sense; distinguish from numerical accessibility contrast ratios and photographic contrast.",
+      "related": [
+        "property",
+        "visual-hierarchy"
+      ],
+      "id": "TERM-CONTRAST",
+      "sources": [
+        [
+          "NN/g — Visual Hierarchy in UX",
+          "https://www.nngroup.com/articles/visual-hierarchy-ux-definition/"
+        ]
+      ],
+      "labels": [],
+      "status": "working definition; source-scoped; pending owner review"
+    },
+    {
+      "slug": "scale",
+      "term": "Scale",
+      "definition": "The size of an element in relation to another element or reference.",
+      "explanation": "حجم الحاجة بالنسبة لغيرها. نفس العنوان ممكن يكون كبير بالنسبة للنص اللي تحته، وصغير بالنسبة لعنوان تاني.",
+      "example": "A 48px title relative to 16px details.",
+      "scope": "Visual design sense, not measurement scale or map scale.",
+      "related": [
+        "property",
+        "contrast",
+        "visual-hierarchy"
+      ],
+      "id": "TERM-SCALE",
+      "sources": [
+        [
+          "NN/g — Visual Hierarchy in UX",
+          "https://www.nngroup.com/articles/visual-hierarchy-ux-definition/"
+        ]
+      ],
+      "labels": [],
+      "status": "working definition; source-scoped; pending owner review"
     }
   ],
   "inventory": [
