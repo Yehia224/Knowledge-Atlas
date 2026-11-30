@@ -357,6 +357,140 @@
         "Search behavior model"
       ],
       "status": "working definition; source-scoped; pending owner review"
+    },
+    {
+      "id": "TERM-ELEMENT",
+      "slug": "element",
+      "term": "Element",
+      "definition": "An individual constituent of a whole; in visual design, a visible constituent such as a line or shape.",
+      "explanation": "الخط والشكل واللون حاجات بنستخدمها لبناء التكوين؛ كلمة Element بتحدد الجزء اللي بندرسه.",
+      "example": "A line in a graphic composition",
+      "scope": "Visual-design usage: color may also be a property of another element. Element depends on the chosen level of analysis.",
+      "sources": [
+        [
+          "Getty — Elements of Art",
+          "https://www.getty.edu/education/teachers/building_lessons/formal_analysis.html"
+        ]
+      ],
+      "related": [
+        "property",
+        "principle"
+      ],
+      "labels": [],
+      "status": "working definition; source-scoped; pending owner review"
+    },
+    {
+      "id": "TERM-PROPERTY",
+      "slug": "property",
+      "term": "Property",
+      "definition": "An attribute or characteristic of something.",
+      "explanation": "نفس المستطيل ممكن يتغير حجمه أو لونه من غير ما نضيف عنصر جديد.",
+      "example": "Width of a rectangle",
+      "scope": "General working sense. A property can be independently described or changed; not a universal classification of visual phenomena.",
+      "sources": [
+        [
+          "Cambridge — Property",
+          "https://dictionary.cambridge.org/dictionary/english/property"
+        ]
+      ],
+      "related": [
+        "element"
+      ],
+      "labels": [],
+      "status": "working definition; source-scoped; pending owner review"
+    },
+    {
+      "id": "TERM-PRINCIPLE",
+      "slug": "principle",
+      "term": "Principle",
+      "definition": "A general idea or guideline that informs decisions or explains relationships.",
+      "explanation": "مثلا تقارب العناصر ممكن يخليها تظهر كمجموعة. المبدأ مش أمر إن كل تصميم لازم يتكون من مجموعات متقاربة.",
+      "example": "Visual hierarchy",
+      "scope": "Design-principle usage; distinguish perceptual findings from practical design guidance. Not an absolute rule.",
+      "sources": [
+        [
+          "Getty — Principles of Design",
+          "https://www.getty.edu/education/teachers/building_lessons/formal_analysis2.html"
+        ],
+        [
+          "NN/g — Visual Design Principles",
+          "https://www.nngroup.com/articles/principles-visual-design/"
+        ]
+      ],
+      "related": [
+        "method",
+        "element"
+      ],
+      "labels": [],
+      "status": "working definition; source-scoped; pending owner review"
+    },
+    {
+      "id": "TERM-COMPOSITION",
+      "slug": "composition",
+      "term": "Composition",
+      "definition": "The arrangement and relationships of visual constituents within a whole.",
+      "explanation": "مش مجرد وجود عناصر؛ مكانها وحجمها وعلاقتها ببعض بتحدد إزاي نشوفها ككل.",
+      "example": "Arrangement of type and images on a poster",
+      "scope": "Visual composition only; music, writing and chemistry use the word in other senses. Can describe the activity or its result.",
+      "sources": [
+        [
+          "BCcampus — Design and compositional organization",
+          "https://opentextbc.ca/graphicdesign/part/chapter-3-design-elements/"
+        ],
+        [
+          "Getty — Formal Analysis",
+          "https://www.getty.edu/education/teachers/building_lessons/formal_analysis2.html"
+        ]
+      ],
+      "related": [
+        "element",
+        "principle",
+        "layout"
+      ],
+      "labels": [],
+      "status": "working definition; source-scoped; pending owner review"
+    },
+    {
+      "id": "TERM-LAYOUT",
+      "slug": "layout",
+      "term": "Layout",
+      "definition": "The spatial arrangement of content or elements in a defined area.",
+      "explanation": "توزيع العنوان والصورة والنص على الصفحة. ممكن ننفذ Layout مختلف بنفس المحتوى.",
+      "example": "Two-column magazine page",
+      "scope": "Graphic/editorial/interface usage. Layout and composition overlap; composition emphasizes relationships and perceived whole, not a rigid universal distinction.",
+      "sources": [
+        [
+          "BCcampus — Organizational Principles",
+          "https://opentextbc.ca/graphicdesign/chapter/3-3-organizational-principles/"
+        ]
+      ],
+      "related": [
+        "composition",
+        "system"
+      ],
+      "labels": [],
+      "status": "working definition; source-scoped; pending owner review"
+    },
+    {
+      "id": "TERM-TECHNIQUE",
+      "slug": "technique",
+      "term": "Technique",
+      "definition": "A particular practical way of doing something.",
+      "explanation": "طريقة تنفيذ أو معالجة؛ زي استخدام محاذاة مشتركة أو قص الصورة لتحقيق غرض.",
+      "example": "Cropping a photograph to alter its framing",
+      "scope": "Overlaps with Method; classification must follow context.",
+      "sources": [
+        [
+          "Cambridge — Technique",
+          "https://dictionary.cambridge.org/dictionary/english/technique"
+        ]
+      ],
+      "related": [
+        "method",
+        "principle"
+      ],
+      "labels": [],
+      "status": "working definition; source-scoped; pending owner review"
     }
   ],
   "inventory": [
