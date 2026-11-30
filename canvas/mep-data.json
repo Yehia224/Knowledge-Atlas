@@ -1,0 +1,362 @@
+{
+  "nodes": [
+    {
+      "id": "mep",
+      "label": "MEP",
+      "type": "scope",
+      "x": 560,
+      "y": 340,
+      "r": 70,
+      "link": "../articles/mep.html"
+    },
+    {
+      "id": "mechanical",
+      "label": "Mechanical",
+      "type": "service",
+      "x": 315,
+      "y": 150,
+      "r": 59,
+      "link": "../articles/mep.html"
+    },
+    {
+      "id": "electrical",
+      "label": "Electrical",
+      "type": "service",
+      "x": 560,
+      "y": 100,
+      "r": 59,
+      "link": "../articles/mep.html"
+    },
+    {
+      "id": "plumbing",
+      "label": "Plumbing",
+      "type": "service",
+      "x": 805,
+      "y": 150,
+      "r": 59,
+      "link": "../articles/mep.html"
+    },
+    {
+      "id": "hvac",
+      "label": "HVAC Engineering",
+      "type": "field",
+      "x": 105,
+      "y": 150,
+      "r": 63,
+      "link": "../explore.html#E%3An_engineering_building_01"
+    },
+    {
+      "id": "building",
+      "label": "Building Services Engineering",
+      "type": "scope",
+      "x": 820,
+      "y": 405,
+      "r": 72,
+      "link": "../explore.html#E%3At_engineering_building"
+    },
+    {
+      "id": "fire",
+      "label": "Fire Protection",
+      "type": "field",
+      "x": 1060,
+      "y": 405,
+      "r": 60,
+      "link": "../explore.html#E%3An_engineering_building_03"
+    },
+    {
+      "id": "consultant",
+      "label": "MEP Consultant",
+      "type": "company",
+      "x": 330,
+      "y": 565,
+      "r": 61,
+      "link": "../explore.html#W%3Amep_consultant"
+    },
+    {
+      "id": "contractor",
+      "label": "MEP Contractor",
+      "type": "company",
+      "x": 560,
+      "y": 605,
+      "r": 61,
+      "link": "../explore.html#W%3Amep_contractor"
+    },
+    {
+      "id": "systems",
+      "label": "HVAC Systems",
+      "type": "system",
+      "x": 100,
+      "y": 365,
+      "r": 60,
+      "link": "../explore.html#E%3An_technologies_hvac_01"
+    },
+    {
+      "id": "thermo",
+      "label": "Thermodynamics",
+      "type": "knowledge",
+      "x": -125,
+      "y": 20,
+      "r": 67,
+      "link": "../explore.html#E%3An_science_physics_01"
+    },
+    {
+      "id": "fluid",
+      "label": "Fluid Mechanics",
+      "type": "knowledge",
+      "x": -150,
+      "y": 245,
+      "r": 62,
+      "link": "../explore.html#E%3An_science_physics_02"
+    },
+    {
+      "id": "heat",
+      "label": "Heat & Mass Transfer",
+      "type": "knowledge",
+      "x": 70,
+      "y": -85,
+      "r": 66,
+      "link": "../explore.html#E%3An_science_physics_03"
+    },
+    {
+      "id": "engineer",
+      "label": "HVAC Design Engineer",
+      "type": "role",
+      "x": 105,
+      "y": 635,
+      "r": 68,
+      "link": "../explore.html#W%3Ahvac_design_engineer"
+    },
+    {
+      "id": "loads",
+      "label": "Cooling Load Calculation",
+      "type": "work",
+      "x": -110,
+      "y": 645,
+      "r": 67,
+      "link": "../explore.html#E%3An_work_deliverables_02"
+    },
+    {
+      "id": "hap",
+      "label": "HAP",
+      "type": "tool",
+      "x": -315,
+      "y": 645,
+      "r": 51,
+      "link": "../articles/mep.html#roles"
+    },
+    {
+      "id": "technical",
+      "label": "Technical Office Engineer",
+      "type": "role",
+      "x": 810,
+      "y": 670,
+      "r": 68,
+      "link": "../explore.html#W%3Amep_technical_office_engineer"
+    },
+    {
+      "id": "site",
+      "label": "Mechanical / HVAC Site Engineer",
+      "type": "role",
+      "x": 560,
+      "y": 845,
+      "r": 72,
+      "link": "../explore.html#W%3Amechanical_site_engineer"
+    },
+    {
+      "id": "shop",
+      "label": "HVAC Shop Drawings",
+      "type": "output",
+      "x": 1040,
+      "y": 680,
+      "r": 65,
+      "link": "../explore.html#W%3Ahvac_shopdrawings"
+    },
+    {
+      "id": "bime",
+      "label": "BIM / Coordination",
+      "type": "work",
+      "x": 1000,
+      "y": 125,
+      "r": 66,
+      "link": "../explore.html#W%3Abim_coordination"
+    },
+    {
+      "id": "electricalfield",
+      "label": "Building Electrical Engineering",
+      "type": "field",
+      "x": 560,
+      "y": -145,
+      "r": 72,
+      "link": "../explore.html#E%3An_engineering_building_04"
+    },
+    {
+      "id": "plumbingfield",
+      "label": "Plumbing Engineering",
+      "type": "field",
+      "x": 830,
+      "y": -85,
+      "r": 66,
+      "link": "../explore.html#E%3An_engineering_building_02"
+    }
+  ],
+  "edges": [
+    {
+      "from": "mep",
+      "to": "mechanical",
+      "label": "M",
+      "kind": "scope",
+      "ref": "../articles/mep.html"
+    },
+    {
+      "from": "mep",
+      "to": "electrical",
+      "label": "E",
+      "kind": "scope",
+      "ref": "../articles/mep.html"
+    },
+    {
+      "from": "mep",
+      "to": "plumbing",
+      "label": "P",
+      "kind": "scope",
+      "ref": "../articles/mep.html"
+    },
+    {
+      "from": "mechanical",
+      "to": "hvac",
+      "label": "example field",
+      "kind": "scope",
+      "ref": "../articles/mep.html"
+    },
+    {
+      "from": "mep",
+      "to": "building",
+      "label": "overlapping scope",
+      "kind": "association",
+      "ref": "../articles/mep.html"
+    },
+    {
+      "from": "building",
+      "to": "fire",
+      "label": "includes in atlas",
+      "kind": "association",
+      "ref": "E-edge-0337"
+    },
+    {
+      "from": "mep",
+      "to": "consultant",
+      "label": "project participant",
+      "kind": "practice",
+      "ref": "../articles/mep.html#roles"
+    },
+    {
+      "from": "mep",
+      "to": "contractor",
+      "label": "project participant",
+      "kind": "practice",
+      "ref": "../articles/mep.html#roles"
+    },
+    {
+      "from": "hvac",
+      "to": "systems",
+      "label": "designs",
+      "kind": "practice",
+      "ref": "E-edge-0877"
+    },
+    {
+      "from": "hvac",
+      "to": "thermo",
+      "label": "uses knowledge",
+      "kind": "knowledge",
+      "ref": "E-edge-0873"
+    },
+    {
+      "from": "hvac",
+      "to": "fluid",
+      "label": "uses knowledge",
+      "kind": "knowledge",
+      "ref": "E-edge-0874"
+    },
+    {
+      "from": "hvac",
+      "to": "heat",
+      "label": "uses knowledge",
+      "kind": "knowledge",
+      "ref": "E-edge-0875"
+    },
+    {
+      "from": "consultant",
+      "to": "engineer",
+      "label": "example role",
+      "kind": "practice",
+      "ref": "../articles/mep.html#roles"
+    },
+    {
+      "from": "engineer",
+      "to": "loads",
+      "label": "example task",
+      "kind": "practice",
+      "ref": "../articles/mep.html#roles"
+    },
+    {
+      "from": "loads",
+      "to": "hap",
+      "label": "can use",
+      "kind": "practice",
+      "ref": "../articles/mep.html#roles"
+    },
+    {
+      "from": "contractor",
+      "to": "technical",
+      "label": "example role",
+      "kind": "practice",
+      "ref": "../articles/mep.html#roles"
+    },
+    {
+      "from": "contractor",
+      "to": "site",
+      "label": "example role",
+      "kind": "practice",
+      "ref": "../articles/mep.html#roles"
+    },
+    {
+      "from": "technical",
+      "to": "shop",
+      "label": "example output",
+      "kind": "practice",
+      "ref": "../articles/mep.html#roles"
+    },
+    {
+      "from": "mep",
+      "to": "bime",
+      "label": "coordination",
+      "kind": "practice",
+      "ref": "../articles/mep.html#systems"
+    },
+    {
+      "from": "electrical",
+      "to": "electricalfield",
+      "label": "related field",
+      "kind": "scope",
+      "ref": "../articles/mep.html"
+    },
+    {
+      "from": "plumbing",
+      "to": "plumbingfield",
+      "label": "related field",
+      "kind": "scope",
+      "ref": "../articles/mep.html"
+    }
+  ],
+  "initial": [
+    "mep",
+    "mechanical",
+    "electrical",
+    "plumbing",
+    "hvac",
+    "building",
+    "fire",
+    "consultant",
+    "contractor"
+  ]
+}
