@@ -556,6 +556,195 @@
       ],
       "labels": [],
       "status": "working definition; source-scoped; pending owner review"
+    },
+    {
+      "id": "TERM-LINE",
+      "slug": "line",
+      "term": "Line",
+      "definition": "A visible mark whose length is much greater than its width.",
+      "explanation": "زي الخط اللي بتعمله بالقلم على ورقة، سواء مستقيم أو منحني.",
+      "example": "A horizontal separator",
+      "scope": "Visual mark; a separator is a possible function, not a synonym for line.",
+      "sources": [
+        [
+          "Getty — Elements of Art",
+          "https://www.getty.edu/education/teachers/building_lessons/formal_analysis.html"
+        ]
+      ],
+      "related": [
+        "element",
+        "shape"
+      ],
+      "labels": [],
+      "status": "working definition; source-scoped; pending owner review"
+    },
+    {
+      "id": "TERM-SHAPE",
+      "slug": "shape",
+      "term": "Shape",
+      "definition": "A two-dimensional area with a distinguishable boundary.",
+      "explanation": "زي المربع والدائرة والمثلث. ممكن الحدود تظهر من فرق اللون من غير خط مرسوم حواليها.",
+      "example": "A filled rectangle",
+      "scope": "Two-dimensional visual sense; distinguish from three-dimensional form.",
+      "sources": [
+        [
+          "Getty — Elements of Art",
+          "https://www.getty.edu/education/teachers/building_lessons/formal_analysis.html"
+        ]
+      ],
+      "related": [
+        "line",
+        "element"
+      ],
+      "labels": [],
+      "status": "working definition; source-scoped; pending owner review"
+    },
+    {
+      "id": "TERM-COLOR",
+      "slug": "color",
+      "term": "Color",
+      "definition": "A visual characteristic perceived as, for example, red, blue or green.",
+      "explanation": "نفس الدائرة ممكن تكون زرقاء أو حمراء؛ الدائرة لسه نفس الشكل لكن اللون اتغير.",
+      "example": "Blue circle",
+      "scope": "Introductory visual sense. Hue, value and intensity need later treatment.",
+      "sources": [
+        [
+          "Getty — Elements of Art",
+          "https://www.getty.edu/education/teachers/building_lessons/formal_analysis.html"
+        ]
+      ],
+      "related": [
+        "property",
+        "shape"
+      ],
+      "labels": [],
+      "status": "working definition; source-scoped; pending owner review"
+    },
+    {
+      "id": "TERM-SPACE",
+      "slug": "space",
+      "term": "Space",
+      "definition": "The area within, around or between visual elements.",
+      "explanation": "المكان الفاضي بين كلمتين أو حوالين صورة جزء من اللي بتشوفه حتى لو مفيش حبر فيه.",
+      "example": "Gap between two shapes",
+      "scope": "Two-dimensional visual sense; not the full meaning of physical or depicted three-dimensional space.",
+      "sources": [
+        [
+          "Getty — Elements of Art",
+          "https://www.getty.edu/education/teachers/building_lessons/formal_analysis.html"
+        ]
+      ],
+      "related": [
+        "element",
+        "shape"
+      ],
+      "labels": [],
+      "status": "working definition; source-scoped; pending owner review"
+    },
+    {
+      "id": "TERM-TEXT",
+      "slug": "text",
+      "term": "Text",
+      "definition": "Written words or characters carrying content.",
+      "explanation": "أي كلام مكتوب سواء عنوان أو شرح أو رقم. طريقة رسم الحروف حاجة مختلفة عن معنى الكلام.",
+      "example": "Open Studio",
+      "scope": "Here text is written content; typography concerns its visual treatment.",
+      "sources": [
+        [
+          "Cambridge Dictionary — Text",
+          "https://dictionary.cambridge.org/dictionary/english/text"
+        ]
+      ],
+      "related": [
+        "element",
+        "title"
+      ],
+      "labels": [],
+      "status": "working definition; source-scoped; pending owner review"
+    },
+    {
+      "id": "TERM-IMAGE",
+      "slug": "image",
+      "term": "Image",
+      "definition": "A visual representation of something, such as a photograph or drawing.",
+      "explanation": "صورة لمبنى ممكن تكون متصورة بكاميرا أو مرسومة. مش كل شكل هندسي منفرد لازم يمثل جسم حقيقي.",
+      "example": "Photograph of a building",
+      "scope": "General visual usage; in computing image may include abstract graphics too.",
+      "sources": [
+        [
+          "Cambridge Dictionary — Image",
+          "https://dictionary.cambridge.org/dictionary/english/image"
+        ]
+      ],
+      "related": [
+        "element",
+        "shape"
+      ],
+      "labels": [],
+      "status": "working definition; source-scoped; pending owner review"
+    },
+    {
+      "id": "TERM-TITLE",
+      "slug": "title",
+      "term": "Title",
+      "definition": "A name or heading that identifies a work or subject.",
+      "explanation": "اسم الموضوع اللي الكلام بيتكلم عنه. العنوان ممكن يبقى صغير أو كبير؛ وظيفته مش متوقفة على الحجم.",
+      "example": "Open Studio on an event poster",
+      "scope": "Title names a work or subject; heading may identify a section within it.",
+      "sources": [
+        [
+          "Cambridge Dictionary — Title",
+          "https://dictionary.cambridge.org/dictionary/english/title"
+        ]
+      ],
+      "related": [
+        "text"
+      ],
+      "labels": [],
+      "status": "working definition; source-scoped; pending owner review"
+    },
+    {
+      "id": "TERM-BACKGROUND",
+      "slug": "background",
+      "term": "Background",
+      "definition": "The area or imagery behind other visible elements.",
+      "explanation": "الجزء اللي الكتابة أو الرسمة بتظهر فوقه؛ ممكن يكون لون واحد أو صورة.",
+      "example": "Cream area behind a title",
+      "scope": "Describes a relative position or visual role; background can itself be an image or shape.",
+      "sources": [
+        [
+          "Cambridge Dictionary — Background",
+          "https://dictionary.cambridge.org/dictionary/english/background"
+        ]
+      ],
+      "related": [
+        "color",
+        "space",
+        "image"
+      ],
+      "labels": [],
+      "status": "working definition; source-scoped; pending owner review"
+    },
+    {
+      "id": "TERM-TYPOGRAPHY",
+      "slug": "typography",
+      "term": "Typography",
+      "definition": "The practice of arranging and visually styling written characters and text.",
+      "explanation": "الكلام نفسه ممكن يفضل زي ما هو، لكن شكل الحروف وحجمها والمسافات تتغير. ده جزء من Typography.",
+      "example": "The same words in different type treatments",
+      "scope": "Practice, not written content itself. Type anatomy and terminology are deferred.",
+      "sources": [
+        [
+          "University of Wisconsin — Typography",
+          "https://sts.doit.wisc.edu/manuals/graphic-design-typography/"
+        ]
+      ],
+      "related": [
+        "text",
+        "property"
+      ],
+      "labels": [],
+      "status": "working definition; source-scoped; pending owner review"
     }
   ],
   "inventory": [
