@@ -1,0 +1,407 @@
+{
+  "version": "0.1",
+  "date": "2026-11-30",
+  "groups": [
+    {
+      "id": "learn",
+      "title": "Learn the concepts"
+    },
+    {
+      "id": "patterns",
+      "title": "Explore possible solutions"
+    },
+    {
+      "id": "examples",
+      "title": "Study existing designs"
+    },
+    {
+      "id": "images",
+      "title": "Find visual material"
+    },
+    {
+      "id": "produce",
+      "title": "Understand production"
+    },
+    {
+      "id": "ours",
+      "title": "Our existing knowledge"
+    }
+  ],
+  "sources": [
+    {
+      "id": "bc",
+      "group": "learn",
+      "title": "Graphic Design and Print Production Fundamentals",
+      "org": "Graphic Communications Open Textbook Collective · BCcampus",
+      "type": "Open textbook",
+      "url": "https://opentextbc.ca/graphicdesign/",
+      "description": "كتاب بيوصل بين أساسيات التصميم، طريقة ترتيب العناصر، وتنفيذ المنتجات المطبوعة والرقمية.",
+      "use": "ابدأ بالفصل 3 لو عايز تعرف أسماء العناصر والمبادئ وأنظمة التوزيع.",
+      "access": "Free online · CC BY 4.0 except noted",
+      "links": [
+        [
+          "3.2 Visual elements",
+          "https://opentextbc.ca/graphicdesign/chapter/3-2-visual-elements-basic-things-that-can-be-seen/"
+        ],
+        [
+          "3.3 Compositional principles",
+          "https://opentextbc.ca/graphicdesign/chapter/3-3-compositional-principles-strategies-for-arranging-things-better/"
+        ],
+        [
+          "3.4 Organizational principles",
+          "https://opentextbc.ca/graphicdesign/chapter/3-3-organizational-principles/"
+        ],
+        [
+          "Our visual elements lesson",
+          "../lessons/design-00.html"
+        ]
+      ],
+      "state": "Located in public web results · 2026-11-30"
+    },
+    {
+      "id": "getty",
+      "group": "learn",
+      "title": "Understanding Formal Analysis",
+      "org": "J. Paul Getty Museum",
+      "type": "Teaching reference",
+      "url": "https://www.getty.edu/education/teachers/classroom_resources/formal_analysis.html",
+      "description": "مفردات لفهم وتحليل الأعمال الفنية بدل ما نكتفي بإن شكلها جميل.",
+      "use": "لما تقابل Line أو Shape أو Space أو Balance، شوف المعنى في أعمال فنية.",
+      "access": "Free web reference",
+      "links": [
+        [
+          "Elements of art",
+          "https://www.getty.edu/education/teachers/building_lessons/formal_analysis.html"
+        ],
+        [
+          "Principles of design",
+          "https://www.getty.edu/education/teachers/building_lessons/formal_analysis2.html"
+        ]
+      ],
+      "state": "Located in public web results · 2026-11-30"
+    },
+    {
+      "id": "calarts",
+      "group": "learn",
+      "title": "Fundamentals of Graphic Design",
+      "org": "California Institute of the Arts · Michael Worthington",
+      "type": "Course",
+      "url": "https://www.coursera.org/learn/fundamentals-of-graphic-design",
+      "description": "منهج للمبتدئين فيه تكوين الصور والكتابة والأشكال والألوان والتكوين.",
+      "use": "استفيد من ترتيب الموضوعات والتمارين لتعلم التصميم، من غير افتراض إن ده المسار الوحيد.",
+      "access": "Public syllabus · full course access may vary",
+      "links": [],
+      "state": "Course page opened · 2026-11-30"
+    },
+    {
+      "id": "nng",
+      "group": "learn",
+      "title": "Visual Hierarchy in UX",
+      "org": "Nielsen Norman Group · Kelley Gordon",
+      "type": "Professional article",
+      "url": "https://www.nngroup.com/articles/visual-hierarchy-ux-definition/",
+      "description": "شرح إزاي طريقة ظهور المعلومات بتوصل أهميتها مع أمثلة من واجهات فعلية.",
+      "use": "قارن الأهمية المقصودة مع الحجم والتباين والتجميع اللي ظاهرين في التصميم.",
+      "access": "Free web article",
+      "links": [
+        [
+          "Our hierarchy lesson",
+          "../lessons/design-01.html"
+        ]
+      ],
+      "state": "Located in public web results · 2026-11-30"
+    },
+    {
+      "id": "patterns",
+      "group": "patterns",
+      "title": "UI Design Patterns",
+      "org": "UI-Patterns.com",
+      "type": "Pattern library",
+      "url": "https://ui-patterns.com/patterns",
+      "description": "مكتبة لأفكار حل المشكلات المتكررة في تصميم الواجهات.",
+      "use": "لما تواجه مشكلة زي اختيار عنصر أو تنظيم قائمة، ابحث عن الحلول المتاحة وقارن سياقاتها.",
+      "access": "Public catalogue · some commercial material",
+      "links": [],
+      "state": "Located in public web results · 2026-11-30"
+    },
+    {
+      "id": "android",
+      "group": "patterns",
+      "title": "Canonical layouts",
+      "org": "Android Developers · Google",
+      "type": "Design & implementation guide",
+      "url": "https://developer.android.com/develop/adaptive-apps/guides/canonical-layouts",
+      "description": "مرجع لأنظمة عرض زي List–Detail وFeed وSupporting Pane وتكيفها مع حجم الشاشة.",
+      "use": "افهم إمتى نستخدم قائمة وتفاصيل جنب بعض وإيه البدائل المتاحة في سياق Android.",
+      "access": "Free documentation",
+      "links": [],
+      "state": "Located in public web results · 2026-11-30"
+    },
+    {
+      "id": "apg",
+      "group": "patterns",
+      "title": "ARIA Authoring Practices — Patterns",
+      "org": "W3C Web Accessibility Initiative",
+      "type": "Implementation guide",
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/",
+      "description": "أمثلة تنفيذية لأنماط التفاعل مع الواجهات، مع سلوك لوحة المفاتيح ومتطلبات إتاحة الاستخدام.",
+      "use": "لو اخترت Tabs أو Accordion أو Dialog، اتعلم إزاي يشتغل مش بس شكله.",
+      "access": "Free documentation",
+      "links": [],
+      "state": "Located in public web results · 2026-11-30"
+    },
+    {
+      "id": "mobbin",
+      "group": "examples",
+      "title": "Mobbin",
+      "org": "Mobbin",
+      "type": "Product screenshot library",
+      "url": "https://mobbin.com/",
+      "description": "لقطات وعمليات من تطبيقات ومواقع حقيقية بتوريك إزاي الحلول بتتنفذ في منتجات مختلفة.",
+      "use": "اختار مشكلة واحدة وقارن حلولها في أكتر من منتج، بدل تقليد شكل الشاشة بالكامل.",
+      "access": "Public landing page · browsing limits and paid access may apply",
+      "links": [],
+      "state": "Located in public web results · 2026-11-30"
+    },
+    {
+      "id": "21st",
+      "group": "examples",
+      "title": "21st — Community UI Components",
+      "org": "21st.dev",
+      "type": "Component examples & code",
+      "url": "https://21st.dev/community/components",
+      "description": "أمثلة لعناصر واجهات قابلة لإعادة الاستخدام مرتبطة بتنفيذ برمجي.",
+      "use": "افصل بين فكرة العنصر، وشكله، والكود اللي بينفذه. راجع ترخيص كل عنصر قبل استخدامه.",
+      "access": "Public catalogue · availability and licenses vary",
+      "links": [
+        [
+          "Component libraries",
+          "https://21st.dev/community/libraries"
+        ]
+      ],
+      "state": "Located in public web results · 2026-11-30"
+    },
+    {
+      "id": "met",
+      "group": "images",
+      "title": "The Met — Open Access",
+      "org": "The Metropolitan Museum of Art",
+      "type": "Museum collection",
+      "url": "https://www.metmuseum.org/hubs/open-access",
+      "description": "أعمال فنية أصلية مع بياناتها وتاريخها ووسيلة إنتاجها.",
+      "use": "استخدم الصور المتاحة تحت CC0 لدراسة التكوين أو كمادة بصرية مع تسجيل المصدر.",
+      "access": "CC0 for designated open-access assets",
+      "links": [
+        [
+          "The Great Wave — original record",
+          "https://www.metmuseum.org/art/collection/search/45434"
+        ]
+      ],
+      "state": "Located in public web results · 2026-11-30"
+    },
+    {
+      "id": "smithsonian",
+      "group": "images",
+      "title": "Smithsonian Open Access",
+      "org": "Smithsonian Institution",
+      "type": "Museum & scientific collections",
+      "url": "https://www.si.edu/openaccess",
+      "description": "مجموعات صور وبيانات لقطع فنية وعلمية وتاريخية ومجسمات.",
+      "use": "لما تحتاج مثال حقيقي لشيء أو عمل بصري، ابحث في المجموعات بدل توليد بديل من غير مرجع.",
+      "access": "CC0 for marked Open Access assets",
+      "links": [
+        [
+          "Open Access FAQ",
+          "https://www.si.edu/openaccess/faq"
+        ]
+      ],
+      "state": "Located in public web results · 2026-11-30"
+    },
+    {
+      "id": "commons",
+      "group": "images",
+      "title": "Wikimedia Commons",
+      "org": "Wikimedia community",
+      "type": "Media repository",
+      "url": "https://commons.wikimedia.org/wiki/Category:Photographs_of_buildings",
+      "description": "مستودع وسائط فيه صور ورسومات ومخططات من مصادر مختلفة.",
+      "use": "اختار الملف المطلوب وافتح صفحة بياناته عشان تعرف المؤلف والمصدر والترخيص.",
+      "access": "Per-file license; attribution/share-alike may apply",
+      "links": [
+        [
+          "Reuse guidance",
+          "https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia/en"
+        ]
+      ],
+      "state": "Building photographs category opened · 2026-11-30"
+    },
+    {
+      "id": "adobe",
+      "group": "produce",
+      "title": "Raster vs. vector",
+      "org": "Adobe",
+      "type": "Technical explainer",
+      "url": "https://www.adobe.com/creativecloud/file-types/image/comparison/raster-vs-vector.html",
+      "description": "مقارنة بين التمثيل بالبكسلات والتمثيل بالأشكال الهندسية، واستخدامات كل واحد.",
+      "use": "بعد درس Visuals افهم ليه نفس الرسم ممكن يبقى ملف Raster أو Vector.",
+      "access": "Free article · vendor perspective",
+      "links": [
+        [
+          "Our visual representation demo",
+          "../lessons/visuals.html#digital"
+        ]
+      ],
+      "state": "Article opened · 2026-11-30"
+    },
+    {
+      "id": "mdn-svg",
+      "group": "produce",
+      "title": "Introducing SVG from scratch",
+      "org": "MDN Web Docs",
+      "type": "Technical tutorial",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch",
+      "description": "سلسلة بتوضح إزاي تكتب أشكال وخطوط ونصوص باستخدام SVG.",
+      "use": "افتح مثال المستطيل وافهم العلاقة بين الكود والرسم اللي بيظهر.",
+      "access": "Free documentation",
+      "links": [
+        [
+          "Introduction",
+          "https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch/Introduction"
+        ],
+        [
+          "Our diagram case",
+          "../lessons/visuals.html#case"
+        ]
+      ],
+      "state": "Located in public web results · 2026-11-30"
+    },
+    {
+      "id": "mdn-files",
+      "group": "produce",
+      "title": "Image file type and format guide",
+      "org": "MDN Web Docs",
+      "type": "Technical reference",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types",
+      "description": "مرجع بيقارن صيغ الصور واستخداماتها ودعمها على الويب.",
+      "use": "قبل حفظ أو تصدير رسم، افهم الفرق بين SVG وPNG وJPEG وصيغ تانية.",
+      "access": "Free documentation",
+      "links": [],
+      "state": "Located in public web results · 2026-11-30"
+    },
+    {
+      "id": "inkscape",
+      "group": "produce",
+      "title": "Learn Inkscape",
+      "org": "Inkscape project",
+      "type": "Software learning resources",
+      "url": "https://inkscape.org/learn/",
+      "description": "دروس لاستخدام برنامج رسم Vector Graphics مفتوح المصدر.",
+      "use": "جرب تعمل نفس الرسم اللي شفته بالكود باستخدام أداة رسم بصرية.",
+      "access": "Free learning resources",
+      "links": [],
+      "state": "Located in public web results · 2026-11-30"
+    },
+    {
+      "id": "d3",
+      "group": "produce",
+      "title": "D3 — What is D3?",
+      "org": "Observable · D3",
+      "type": "Code library documentation",
+      "url": "https://d3js.org/what-is-d3",
+      "description": "مكتبة برمجية تساعدك تبني رسوم مرتبطة بالبيانات، منها علاقات وأشجار ورسوم بيانية.",
+      "use": "لما تحتاج رسم يتغير حسب البيانات، افهم دور المكتبة قبل اختيارها.",
+      "access": "Free documentation",
+      "links": [],
+      "state": "Documentation opened · 2026-11-30"
+    },
+    {
+      "id": "tableau",
+      "group": "produce",
+      "title": "A Guide to Charts",
+      "org": "Tableau",
+      "type": "Data visualization guide",
+      "url": "https://www.tableau.com/chart",
+      "description": "مقدمة لأنواع الرسوم البيانية وعلاقتها بالأسئلة اللي البيانات ممكن تجاوب عليها.",
+      "use": "قارن أنواع الـ Charts حسب الغرض، مش حسب الجمال بس.",
+      "access": "Free article",
+      "links": [],
+      "state": "Located in public web results · 2026-11-30"
+    },
+    {
+      "id": "gaafar",
+      "group": "ours",
+      "title": "Gaafar Atlas — Design Workflow",
+      "org": "Our earlier design simulation",
+      "type": "Project record",
+      "url": "https://github.com/yehia224/design-workflow-test/blob/ebf2117721a4cd0fbe7faa42d988449f7a23db34/README.md",
+      "description": "المشروع السابق فيه قواعد عمل وتصميم وتسلسل مسؤوليات ومراجعات.",
+      "use": "ارجع للقرارات الأصلية عشان نفهم الفرق بين قواعد الهوية وتكوين المحتوى.",
+      "access": "Existing repository · access may require sign-in",
+      "links": [
+        [
+          "Stage 13 — Information Design",
+          "https://github.com/yehia224/design-workflow-test/blob/ebf2117721a4cd0fbe7faa42d988449f7a23db34/STAGE_13_INFORMATION_DESIGN/README.md"
+        ]
+      ],
+      "state": "Original repository documents inspected in earlier work; current link not rechecked"
+    },
+    {
+      "id": "gaafar-visual",
+      "group": "ours",
+      "title": "Approved graphic language & information design specimens",
+      "org": "Gaafar Atlas",
+      "type": "Historical visual artifacts",
+      "url": "https://github.com/yehia224/design-workflow-test/blob/ebf2117721a4cd0fbe7faa42d988449f7a23db34/STAGE_12_GRAPHIC_LANGUAGE/FINAL_APPROVED/GAFAAR_ATLAS_LOOP12_v3.2_REVIEW.png",
+      "description": "نماذج محفوظة من مراحل Graphic Language وInformation Design السابقة.",
+      "use": "قارن النواتج وافهم وظيفة كل عنصر وسبب الاختيارات، مع الحفاظ على النسخ الأصلية.",
+      "access": "Existing repository · inherited asset links",
+      "links": [
+        [
+          "Graphic language asset catalogue",
+          "https://github.com/yehia224/design-workflow-test/blob/ebf2117721a4cd0fbe7faa42d988449f7a23db34/STAGE_12_GRAPHIC_LANGUAGE/FINAL_APPROVED/ASSET_LIBRARY_v3/GAFAAR_ATLAS_ASSET_CATALOG_v3.2.png"
+        ],
+        [
+          "Information design specimen",
+          "https://github.com/yehia224/design-workflow-test/blob/ebf2117721a4cd0fbe7faa42d988449f7a23db34/STAGE_13_INFORMATION_DESIGN/FINAL_APPROVED/O13R-02/O13R02_v0.3_EXACT_RENDER.png"
+        ]
+      ],
+      "state": "Inherited links from existing homepage; asset bytes not reverified"
+    },
+    {
+      "id": "recovery",
+      "group": "ours",
+      "title": "Recovered research & source history",
+      "org": "Knowledge Atlas",
+      "type": "Recovery record",
+      "url": "../recovery.html",
+      "description": "سجل استرجاع المعرفة والمشروعات القديمة وما لم نسترجعه بالكامل.",
+      "use": "استخدمه عشان تفرق بين المحتوى الموجود فعلًا والمصادر اللي لسه محتاجين نرجعلها.",
+      "access": "Atlas page",
+      "links": [
+        [
+          "Original source workflow",
+          "https://github.com/yehia224/Knowledge-Atlas/blob/main/sources/SOURCE_ANALYSIS_WORKFLOW.md"
+        ]
+      ],
+      "state": "Current repository records inspected · 2026-11-30"
+    },
+    {
+      "id": "visuals",
+      "group": "ours",
+      "title": "Visuals — From Seeing to Producing",
+      "org": "Knowledge Atlas",
+      "type": "Learning page",
+      "url": "../lessons/visuals.html",
+      "description": "أول نقطة في رحلة فهم الصور والرسومات والملفات وطرق الإنتاج.",
+      "use": "ارجع للأمثلة الأصلية والتجارب التعليمية، واستخدم المصادر العامة المرتبطة عشان توسع فهمك.",
+      "access": "Atlas page",
+      "links": [
+        [
+          "Visual Composition reference",
+          "../articles/visual-composition.html"
+        ]
+      ],
+      "state": "Current repository page inspected · 2026-11-30"
+    }
+  ]
+}

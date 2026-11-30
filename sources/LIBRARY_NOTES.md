@@ -1,0 +1,12 @@
+# Source Library — initial collection
+2026-11-30 · working collection
+
+Purpose: one navigable place for learning material, design patterns, examples, visual assets, production references and existing project records. Start with Visuals/design/computing; not a full historical source audit. 22 curated entries. Source types and groups are navigation choices, not a canonical taxonomy. Original records and existing sources workflow preserved.
+
+Public web results located for BCcampus book and Chapter 3 pages, Getty formal analysis and its elements/principles pages, NN/g visual hierarchy, UI-Patterns catalogue, Android canonical layouts, W3C APG, Mobbin, 21st community components/libraries, Met Open Access, Smithsonian Open Access/FAQ, Wikimedia reuse guide, MDN SVG and image-format guides, Inkscape learning, Tableau chart guide. Direct page opens for CalArts syllabus, Adobe raster/vector article, Met The Great Wave, D3 introduction, Commons building photographs category. These checks establish source identity and basic relevance, not full reading or endorsement. Blender manual open returned HTTP 402; omitted rather than describing as checked. Access and license notes are scope cautions; individual asset licenses must be checked at reuse. No third-party screenshots or assets copied.
+
+Existing internal records: Knowledge Atlas recovery page, source workflow, Visuals lesson and composition reference read at c7139f5dda9fd4445170c25012f5490580bca0b8. Gaafar original README and Stage 13 previously inspected; historical visual specimen links recovered from existing homepage, bytes and access not rechecked. Legacy worldofwork-atlas-sources and worldofwork-atlas-analysis repositories were previously inaccessible (404 documented in SOURCE_ANALYSIS_WORKFLOW.md), not presumed deleted or restored. No private archives published.
+
+Design choice: grouped resource cards and direct source links rather than list-detail panel; user can browse by intended question and search all entries. Source descriptions and use suggestions are authored educational guidance. Icons original schematic group indicators. The library is extensible; add resources when useful, preserve provenance and differentiate collection, inspection and claim verification. Do not make every source collection a new research project.
+
+Verification: script syntax parsed; exact source catalogue stored in library.json, same entries rendered in static HTML; no browser visual test or Pages deployment check at this stage.
