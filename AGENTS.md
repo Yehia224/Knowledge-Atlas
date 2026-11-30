@@ -29,3 +29,7 @@
 
 ## Shared terminology reference (30 November 2026)
 - Use terminology/index.html and terminology/terms.json for classification vocabulary. When using a meaningful classification term in new articles, link its scoped definition where helpful; if absent, record the gap and add a supported working entry when needed. Distinguish source-specific meanings, examples, and provisional mappings. Preserve raw classifications and do not force synonyms, hierarchies, or canonical edits. Keep terminology useful for learning, not an exhaustive prerequisite audit.
+
+
+## Original visual source rule
+When studying an existing visual, display the actual original asset (or a faithful crop from the supplied source) with attribution; do not substitute a recreated or generated illustration. Keep annotations separate and removable. Use independently constructed SVG/code/AI visuals only for explicitly identified production experiments or teaching examples, not as evidence of an existing work. If original acquisition fails, disclose the limitation rather than invent a replacement. Distinguish original asset, its file representation, annotation method, and underlying production process.
