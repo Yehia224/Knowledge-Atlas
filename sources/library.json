@@ -40,6 +40,10 @@
       "access": "Free online · CC BY 4.0 except noted",
       "links": [
         [
+          "Book navigator · uploaded PDF edition",
+          "bc-graphic-design.html"
+        ],
+        [
           "3.2 Visual elements",
           "https://opentextbc.ca/graphicdesign/chapter/3-2-visual-elements-basic-things-that-can-be-seen/"
         ],
@@ -56,7 +60,354 @@
           "../lessons/design-00.html"
         ]
       ],
-      "state": "Located in public web results · 2026-11-30"
+      "state": "Uploaded PDF inspected · 226 pages · exact chapter/section bookmarks extracted; official online edition located · 2026-11-30",
+      "edition": {
+        "filename": "Graphic-Design-and-Print-Production-Fundamentals-1660154058.pdf",
+        "pages": 226,
+        "bytes": 6380846,
+        "sha256": "77ff3c0e3f8bdc07562dbfed8e27e3396780acc186b964af64b92d98f3f22333",
+        "year": 2015,
+        "ebookISBN": "978-1-989623-67-1",
+        "printISBN": "978-1-989623-66-4",
+        "license": "CC BY 4.0 except where otherwise noted",
+        "authors": [
+          "Wayne Collins",
+          "Alex Hass",
+          "Ken Jeffery",
+          "Alan Martin",
+          "Roberto Medeiros",
+          "Steve Tomljanovic"
+        ],
+        "pdfStorage": "User-supplied original inspected; original bytes not uploaded to repository.",
+        "chapters": [
+          {
+            "number": 1,
+            "title": "Design History",
+            "pdfStart": 16,
+            "pdfEnd": 31,
+            "sections": [
+              {
+                "pdfPage": 17,
+                "printedPage": 6,
+                "title": "1.1 Introduction"
+              },
+              {
+                "pdfPage": 20,
+                "printedPage": 9,
+                "title": "1.2 William Morris and the Arts & Crafts Movement"
+              },
+              {
+                "pdfPage": 22,
+                "printedPage": 11,
+                "title": "1.3 Deutscher Werkbund"
+              },
+              {
+                "pdfPage": 23,
+                "printedPage": 12,
+                "title": "1.4 Bauhaus"
+              },
+              {
+                "pdfPage": 24,
+                "printedPage": 13,
+                "title": "1.5 Dada"
+              },
+              {
+                "pdfPage": 25,
+                "printedPage": 14,
+                "title": "1.6 International Typographic Style"
+              },
+              {
+                "pdfPage": 27,
+                "printedPage": 16,
+                "title": "1.7 Late Modern | New York Style"
+              },
+              {
+                "pdfPage": 28,
+                "printedPage": 17,
+                "title": "1.8 Post Modern"
+              },
+              {
+                "pdfPage": 30,
+                "printedPage": 19,
+                "title": "1.9 Summary"
+              }
+            ]
+          },
+          {
+            "number": 2,
+            "title": "Design Process",
+            "pdfStart": 32,
+            "pdfEnd": 52,
+            "sections": [
+              {
+                "pdfPage": 33,
+                "printedPage": 22,
+                "title": "2.1 Introduction"
+              },
+              {
+                "pdfPage": 36,
+                "printedPage": 25,
+                "title": "2.2 Design Research and Concept Generation"
+              },
+              {
+                "pdfPage": 37,
+                "printedPage": 26,
+                "title": "2.3 Define"
+              },
+              {
+                "pdfPage": 38,
+                "printedPage": 27,
+                "title": "2.4 Research"
+              },
+              {
+                "pdfPage": 42,
+                "printedPage": 31,
+                "title": "2.5 Develop Concepts"
+              },
+              {
+                "pdfPage": 49,
+                "printedPage": 38,
+                "title": "2.6 Implement Solutions"
+              },
+              {
+                "pdfPage": 51,
+                "printedPage": 40,
+                "title": "2.7 Summary"
+              }
+            ]
+          },
+          {
+            "number": 3,
+            "title": "Design Elements, Design Principles, and Compositional Organization",
+            "pdfStart": 53,
+            "pdfEnd": 94,
+            "sections": [
+              {
+                "pdfPage": 54,
+                "printedPage": 43,
+                "title": "3.1 Introduction"
+              },
+              {
+                "pdfPage": 55,
+                "printedPage": 44,
+                "title": "3.2 Visual Elements — Basic Things That Can be Seen"
+              },
+              {
+                "pdfPage": 71,
+                "printedPage": 60,
+                "title": "3.3 Compositional Principles — Strategies for Arranging Things Better"
+              },
+              {
+                "pdfPage": 85,
+                "printedPage": 74,
+                "title": "3.4 Organizational Principles"
+              },
+              {
+                "pdfPage": 93,
+                "printedPage": 82,
+                "title": "3.5 Summary"
+              }
+            ]
+          },
+          {
+            "number": 4,
+            "title": "Colour Management in the Graphic Technologies",
+            "pdfStart": 95,
+            "pdfEnd": 136,
+            "sections": [
+              {
+                "pdfPage": 96,
+                "printedPage": 85,
+                "title": "4.1 Introduction"
+              },
+              {
+                "pdfPage": 97,
+                "printedPage": 86,
+                "title": "4.2 Colour Science"
+              },
+              {
+                "pdfPage": 104,
+                "printedPage": 93,
+                "title": "4.3 Measuring Devices"
+              },
+              {
+                "pdfPage": 106,
+                "printedPage": 95,
+                "title": "4.4 Lab Colour Space and Delta E Measurements"
+              },
+              {
+                "pdfPage": 110,
+                "printedPage": 99,
+                "title": "4.5 Working with a Spectrophotometer to Read Standard Colour Charts for Output Profiling"
+              },
+              {
+                "pdfPage": 114,
+                "printedPage": 103,
+                "title": "4.6 The Measurement File’s Role in Colour Profiling"
+              },
+              {
+                "pdfPage": 117,
+                "printedPage": 106,
+                "title": "4.7 Profile Creation"
+              },
+              {
+                "pdfPage": 120,
+                "printedPage": 109,
+                "title": "4.8 Beyond Output Profiling: Display, Input, and Device Link Profiles"
+              },
+              {
+                "pdfPage": 125,
+                "printedPage": 114,
+                "title": "4.9 A Review of the Profile Classes"
+              },
+              {
+                "pdfPage": 127,
+                "printedPage": 116,
+                "title": "4.10 The Components and Purpose of a Colour Management System"
+              },
+              {
+                "pdfPage": 130,
+                "printedPage": 119,
+                "title": "4.11 Applying Colour Management in the Adobe Creative and Kodak Prinergy Software"
+              },
+              {
+                "pdfPage": 135,
+                "printedPage": 124,
+                "title": "4.12 Summary"
+              }
+            ]
+          },
+          {
+            "number": 5,
+            "title": "Pre-press",
+            "pdfStart": 137,
+            "pdfEnd": 168,
+            "sections": [
+              {
+                "pdfPage": 138,
+                "printedPage": 127,
+                "title": "5.1 Introduction"
+              },
+              {
+                "pdfPage": 141,
+                "printedPage": 130,
+                "title": "5.2 Raster Image Processing"
+              },
+              {
+                "pdfPage": 147,
+                "printedPage": 136,
+                "title": "5.3 Colour"
+              },
+              {
+                "pdfPage": 151,
+                "printedPage": 140,
+                "title": "5.4 Trapping"
+              },
+              {
+                "pdfPage": 156,
+                "printedPage": 145,
+                "title": "5.5 Transparency"
+              },
+              {
+                "pdfPage": 159,
+                "printedPage": 148,
+                "title": "5.6 Imposition"
+              },
+              {
+                "pdfPage": 164,
+                "printedPage": 153,
+                "title": "5.7 Preflight"
+              },
+              {
+                "pdfPage": 166,
+                "printedPage": 155,
+                "title": "5.8 Summary"
+              }
+            ]
+          },
+          {
+            "number": 6,
+            "title": "Imaging",
+            "pdfStart": 169,
+            "pdfEnd": 203,
+            "sections": [
+              {
+                "pdfPage": 170,
+                "printedPage": 159,
+                "title": "6.1 Introduction"
+              },
+              {
+                "pdfPage": 172,
+                "printedPage": 161,
+                "title": "6.2 Inkjet"
+              },
+              {
+                "pdfPage": 176,
+                "printedPage": 165,
+                "title": "6.3 Electrophotography"
+              },
+              {
+                "pdfPage": 180,
+                "printedPage": 169,
+                "title": "6.4 Electrophotographic Process"
+              },
+              {
+                "pdfPage": 187,
+                "printedPage": 176,
+                "title": "6.5 Paper Basics"
+              },
+              {
+                "pdfPage": 192,
+                "printedPage": 181,
+                "title": "6.6 Page Description Languages"
+              },
+              {
+                "pdfPage": 196,
+                "printedPage": 185,
+                "title": "6.7 Variable Data Printing"
+              },
+              {
+                "pdfPage": 202,
+                "printedPage": 191,
+                "title": "6.8 Summary"
+              }
+            ]
+          },
+          {
+            "number": 7,
+            "title": "Web2print",
+            "pdfStart": 204,
+            "pdfEnd": 219,
+            "sections": [
+              {
+                "pdfPage": 205,
+                "printedPage": 194,
+                "title": "7.1 Introduction"
+              },
+              {
+                "pdfPage": 207,
+                "printedPage": 196,
+                "title": "7.2 E-commerce for Print Manufacturing"
+              },
+              {
+                "pdfPage": 210,
+                "printedPage": 199,
+                "title": "7.3 Web2print Strategies and Goals"
+              },
+              {
+                "pdfPage": 215,
+                "printedPage": 204,
+                "title": "7.4 Implementation and Workflow Considerations"
+              },
+              {
+                "pdfPage": 218,
+                "printedPage": 207,
+                "title": "7.5 Summary"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "getty",
