@@ -49,3 +49,13 @@ A batch is received only after intake checks; stored only after destination conf
 
 ## First known inputs
 A.Shuhayb.zip and HVAC Notebook- كشكول التكييف.zip were supplied in the preceding chat. Previous reports describe a local evidence index and an initial Atlas mapping, but this procedure creation has not reopened or uploaded those archives, and does not certify their earlier counts or analysis. Treat them as the first migration candidates; check actual archive content and prior output before doing duplicate work.
+
+## Method-selection correction — 2026-11-30 (working, not approved)
+The original Step 5 mixed extraction targets with analysis methods and did not establish a research-based selection. Do not treat it as a validated method. Before choosing a method, inspect existing domain research as a potential analytical framework, not only as a destination for extracted knowledge.
+
+For HVAC, the consolidated topic contains the Energy Atlas field/system/knowledge relations, World of Work professional roles and 18-stage lifecycle, Forest prerequisites, and HVAC Lab profile links. Their coverage and correctness remain provisional. Research Atlas methods should also be inspected before declaring a new method necessary. The historical recovery files were not available at their default-branch paths in this check; the complete original HVAC dossier has not been recovered or reviewed in this pass.
+
+Candidate methods from external literature:
+- Hsieh & Shannon (2005), Three Approaches to Qualitative Content Analysis, https://pubmed.ncbi.nlm.nih.gov/16204405/ — directed approach starts with theory or prior research to guide initial coding; conventional approach develops categories from the material.
+- Gale et al. (2013), Using the Framework Method for the Analysis of Qualitative Data in Multi-disciplinary Health Research, https://pmc.ncbi.nlm.nih.gov/articles/PMC3848812/ — permits deductive, inductive or combined analysis.
+These are qualitative-research methods, not validated engineering knowledge-extraction pipelines. A combined approach is a candidate, not an adopted or tested protocol. Pilot on the same source passage using an existing-domain framework, open discovery, and a combined pass; compare supported knowledge coverage, missed concepts, unsupported additions, duplicate/incorrect mappings, provenance and effort. Do not equate more extracted units with better analysis. Allow evidence that contradicts the framework. Keep engineering verification separate. Record the domain research version, category definitions, test sample, evaluation and rationale in WORK_REPORT.md. No pilot or full comparative study was conducted for this amendment.
