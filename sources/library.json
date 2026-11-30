@@ -753,6 +753,90 @@
         ]
       ],
       "state": "Current repository page inspected · 2026-11-30"
+    },
+    {
+      "id": "lupton",
+      "group": "learn",
+      "title": "Graphic Design: The New Basics",
+      "org": "Ellen Lupton & Jennifer Cole Phillips",
+      "type": "Book · catalogue / preview",
+      "url": "https://www.si.edu/object/graphic-design-new-basics-ellen-lupton-and-jennifer-cole-phillips%3Asiris_sil_1056816",
+      "description": "مرجع للتكوين البصري بيبدأ من Point وLine وPlane ويتوسع إلى موضوعات زي Layers وTransparency وFraming وModularity وTime and Motion.",
+      "use": "قارن فهرسه مع Chapter 3 من BCcampus؛ مش كل عنوان فيه Element أساسي، بعض العناوين خصائص أو مبادئ أو طرق تنظيم.",
+      "access": "Catalogue and preview; full book access not established",
+      "links": [
+        [
+          "Book preview",
+          "https://books.google.com/books/about/Graphic_Design_The_New_Basics.html?id=oPa4oQEACAAJ"
+        ]
+      ],
+      "state": "Public search result checked · 2026-11-30"
+    },
+    {
+      "id": "material-components",
+      "group": "patterns",
+      "title": "Material Components",
+      "org": "Android Developers · Google",
+      "type": "UI component catalogue",
+      "url": "https://developer.android.com/design/ui/mobile/guides/components/material-overview",
+      "description": "مكونات واجهات زي Button وCard وChips، وتوضيح إزاي المكونات الأصغر بتدخل في تكوين مكونات أكبر.",
+      "use": "لما تحتاج تعرف أسماء أجزاء واجهة حقيقية ووظيفتها. مكونات الواجهة مش نفس معنى Point وLine وPlane.",
+      "access": "Free documentation",
+      "links": [],
+      "state": "Public search result checked · 2026-11-30"
+    },
+    {
+      "id": "lucide",
+      "group": "images",
+      "title": "Lucide",
+      "org": "Lucide open-source project",
+      "type": "Icon library",
+      "url": "https://lucide.dev/guide/",
+      "description": "مكتبة Icons بصيغة Vector Graphics، زي Search وSettings وArrow.",
+      "use": "استكشف الرموز الجاهزة بدل رسم كل Icon من الصفر. الـ Icon عنصر مركب ممكن يحتوي خطوط وأشكال.",
+      "access": "Open source · check ISC/MIT notices",
+      "links": [
+        [
+          "Original repository & license",
+          "https://github.com/lucide-icons/lucide"
+        ],
+        [
+          "License text",
+          "https://github.com/lucide-icons/lucide/blob/main/LICENSE"
+        ]
+      ],
+      "state": "Public search result checked · 2026-11-30"
+    },
+    {
+      "id": "undraw",
+      "group": "images",
+      "title": "unDraw",
+      "org": "Katerina Limpitsouni · unDraw",
+      "type": "Illustration library",
+      "url": "https://undraw.co/",
+      "description": "رسومات توضيحية جاهزة، مش مجموعة أشكال هندسية أساسية.",
+      "use": "اختار Illustration مناسبة للمحتوى. استخدم الأصول في التصميم ضمن الترخيص، بدون نسخ المكتبة أو إعادة توزيع حزم أصولها.",
+      "access": "Custom license; redistribution and competing galleries restricted",
+      "links": [
+        [
+          "Official license",
+          "https://undraw.co/license"
+        ]
+      ],
+      "state": "Public search result checked · 2026-11-30"
+    },
+    {
+      "id": "d3-gallery",
+      "group": "examples",
+      "title": "D3 Gallery",
+      "org": "D3 · Observable",
+      "type": "Visualization examples",
+      "url": "https://observablehq.com/%40d3/-/collection/gallery",
+      "description": "أمثلة على Charts وDiagrams وطرق تقديم البيانات والعلاقات بالكود.",
+      "use": "شوف أنواع النواتج البصرية وافهم العلاقة بين البيانات والرسم؛ مش كل مثال جاهز للاستخدام بدون مراجعة ترخيصه.",
+      "access": "Public gallery; review individual example and code terms",
+      "links": [],
+      "state": "Public search result checked · 2026-11-30"
     }
   ]
 }
