@@ -33,3 +33,7 @@
 
 ## Original visual source rule
 When studying an existing visual, display the actual original asset (or a faithful crop from the supplied source) with attribution; do not substitute a recreated or generated illustration. Keep annotations separate and removable. Use independently constructed SVG/code/AI visuals only for explicitly identified production experiments or teaching examples, not as evidence of an existing work. If original acquisition fails, disclose the limitation rather than invent a replacement. Distinguish original asset, its file representation, annotation method, and underlying production process.
+
+
+## Shared knowledge and contextual views (working design)
+Keep entity/concept identity independent of the project or exploration lens. A project, organization, activity, field, software tool, skill and output may refer to the same record through distinct typed relationships. Preserve source-specific records and distinguish related but nonidentical concepts. Gardens/Worlds are navigation perspectives, not exclusive containers or asserted taxonomy. Reuse a single record across views; keep context-specific relations explicit, qualify example uses, and keep source evidence. Avoid forcing a universal partition or merging ambiguous identities without evidence. Preserve the MEP pilot during interface experimentation.
