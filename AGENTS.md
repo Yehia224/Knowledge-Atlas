@@ -37,3 +37,8 @@ When studying an existing visual, display the actual original asset (or a faithf
 
 ## Shared knowledge and contextual views (working design)
 Keep entity/concept identity independent of the project or exploration lens. A project, organization, activity, field, software tool, skill and output may refer to the same record through distinct typed relationships. Preserve source-specific records and distinguish related but nonidentical concepts. Gardens/Worlds are navigation perspectives, not exclusive containers or asserted taxonomy. Reuse a single record across views; keep context-specific relations explicit, qualify example uses, and keep source evidence. Avoid forcing a universal partition or merging ambiguous identities without evidence. Preserve the MEP pilot during interface experimentation.
+
+## Active Atlas work (consolidation candidate)
+- Track ongoing changes in `atlas/BACKLOG.md` and edit shared knowledge under `atlas/knowledge/`. Use stable existing IDs; keep origin and approval visible.
+- Do not create a separate project or duplicate a record to represent another perspective on the same subject. Archive sources are retained unchanged, not synchronized automatically. Do not archive or delete an external repository from this repo change.
+- The history importer is for initializing an empty store, not an update command. Preserve source evidence and owner approval gates, including when a concept appears in several past projects.

@@ -1,0 +1,16 @@
+# Knowledge Atlas: one backlog
+
+Track an outcome once, under a shared node ID (or under an Atlas-wide capability), with the contributing material as evidence. Do not create separate backlogs for Energy, Work, Design, Computing and Research for the same outcome.
+
+| Work | Shared scope | Next verifiable result |
+|---|---|---|
+| HVAC learning example | `E:n_engineering_building_01`, `W:cooling_loads` | Recover one traceable worked case, or record exactly which project artifact is missing. Do not guess input values. |
+| HVAC identity and relations | G03, G04 and G08 in [HVAC evidence](../topics/hvac.html) | Resolve the consequential distinctions with evidence; preserve competing records until approved. |
+| Visual explanation | Design/Diagrams/Computing | Connect existing design and software material to one learner outcome, and mark missing original assets. |
+| Atlas provenance | [Active store](knowledge/manifest.json) | Add reviewed records or relationships to the shared data only; keep historical originals intact and identify any older page that still appears to be an active authority. |
+
+## How to ship an addition
+
+1. Search the active store for the concept, role, tool or deliverable. Reuse a stable ID when appropriate; do not copy the record under another project.
+2. Edit the corresponding record or relation under `knowledge/`. Keep source attribution, version, review status and any unresolved issue. Add a new ID only for a distinct concept/entity. Never import private material into this repo.
+3. Update the relevant learning answer or topic only if the new knowledge changes it. Run `node atlas/test.mjs` and check the affected page. The old project folders are for recovery, not the place to make the same edit a second time.

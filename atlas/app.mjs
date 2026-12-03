@@ -59,7 +59,7 @@ function home(view){
   section('Try an example',null,div('topic-links',nav(journeys.hvac.title,{view:'explore',topic:'hvac',id:model.topics.hvac.focus},'chip',{}),['autocad','temperature','line'].map(id=>topicLink(id,view,view==='graph')))));
 }
 function projectsView(){
- return section('Project Maps',rtl('ابدأ بمشروع، افتح سجلاته، وارجع للأصل. حالة كل مشروع زي ما هي في سجلّه.'),
+ return section('Project History',rtl('دي أصول الشغل اللي اتجمع في Knowledge Atlas. افتح أي مشروع قديم عشان تراجع مصادره وإصداراته، مش عشان تبدأ مسار تطوير منفصل.'),div('topic-links',ext('Recovery record','../recovery.html')),
   div('cards',model.projects.map(p=>card({name:p.name,description:p.desc,count:p.state,
    icon:p.id==='design'?'design':p.id==='forest'||p.id==='hvac'?'mep':p.id==='energy'?'science':'research'},
    {view:'explore',project:p.id,id:'P:'+p.id}))));
@@ -258,7 +258,7 @@ function render(){
  typeSelect.replaceChildren(option('','All types'),...[...types].sort().map(t=>option(t,displayType(t))));typeSelect.value=wanted;
  trail();
  const n=model.nodes.get(state.id);
- document.title=(n?.label??(view==='graph'?'Canvas':view==='projects'?'Projects':'Explore'))+' · Knowledge Atlas';
+ document.title=(n?.label??(view==='graph'?'Canvas':view==='projects'?'Project History':'Explore'))+' · Knowledge Atlas';
  if(view==='projects'){out.replaceChildren(projectsView());return;}
  if(!scope&&!state.id){out.replaceChildren(home(view));return;}
  const rows=model.search({...state,query:state.q});
@@ -284,5 +284,5 @@ loadAtlas().then(m=>{
  model=m;for(const [id,name] of Object.entries(origins))$('#origin').append(option(id,name));render();
 }).catch(error=>{
  console.error(error);out.replaceChildren(p('The shared Atlas could not load. The archived views remain available.',{class:'empty'}),
- div('topic-links',ext('Historic Explorer ↗','../explore.html'),ext('Project Maps ↗','../projects.html')));
+ div('topic-links',ext('Historic Explorer ↗','../explore.html'),ext('Historical project catalogue ↗','../projects.html')));
 });

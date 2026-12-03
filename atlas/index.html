@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Explore related knowledge from a shared Atlas: search, map, projects and original sources.">
+<meta name="description" content="Explore related knowledge from a shared Atlas: one knowledge store, search, map and source history.">
 <title>Knowledge Atlas · Explore</title>
 <link rel="stylesheet" href="atlas.css">
 </head>
@@ -14,9 +14,8 @@
   <nav aria-label="Atlas views">
     <a data-view="explore" href="?view=explore">Explore</a>
     <a data-view="graph" href="?view=graph">Canvas</a>
-    <a data-view="projects" href="?view=projects">Projects</a>
   </nav>
-  <a class="archive" href="../recovery.html">Archive</a>
+  <a class="archive" data-view="projects" href="?view=projects">Project history</a>
 </div></header>
 <main id="main">
  <section class="hero" id="hero">
@@ -27,7 +26,7 @@
   <label for="query">Search the Atlas</label>
   <div class="search-line"><input type="search" name="q" id="query" placeholder="HVAC, AutoCAD…" autocomplete="off"><button type="submit">Search</button></div>
   <details id="scopes" hidden><summary>Filters</summary><div class="scopes">
-    <label>Collection<select id="origin"><option value="">All collections</option></select></label>
+    <label>Source collection<select id="origin"><option value="">All sources</option></select></label>
     <label>Record type<select id="kind"><option value="">All types</option></select></label>
     <button class="subtle" id="reset" type="button">Clear filters</button>
   </div></details>

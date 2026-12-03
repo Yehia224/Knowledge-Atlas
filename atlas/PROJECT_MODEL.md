@@ -2,7 +2,14 @@
 
 **Purpose:** Start with a real question, understand how the pieces fit, and follow any of them to its existing record, evidence and unresolved questions. Each question has one user-facing answer. The answer connects the reason, the work, the decision and the responsible role where they matter. Project boundaries belong in provenance, not in the reader's path.
 
-## What belongs where
+## One active project
+
+- [Active knowledge store](knowledge/manifest.json): one manifest and normalized record/relation files shared by all current Atlas views. The browser does not scrape or load old project datasets. Files are split by record type and size for editing, not by project ownership.
+- [Single Atlas backlog](BACKLOG.md): new research, design, computing and integration work is tracked here under the affected entities or capabilities. No new top-level project or parallel branch of knowledge merely because work comes from a different perspective.
+- Historical project names, source IDs, references and unresolved claims remain preserved. Those repositories and pages are evidence or implementation artifacts; their permissions, publication and archival settings were not changed.
+- New learning material cites the same stable IDs. A possible duplicate is reviewed once across the store. Do not silently promote staged evidence into approved material.
+
+## Where the inherited material came from
 
 | Existing project | Job in the unified product |
 |---|---|
@@ -29,13 +36,13 @@ Computing & Automation is a cross-domain view: AutoCAD, CAD automation and techn
 
 - **Unify:** public stable references, record IDs when identity is established, linking conventions, evidence rules, and learning entry points.
 - **Preserve:** historical IDs, competing claims and source-specific meanings, original files, project versions, and subject-specific expertise.
-- **Do not do yet:** rewrite the taxonomy, hide ambiguous matches, import private archives, or physically migrate every source file before testing the product. The shared read model is the current integration layer; a versioned public export can replace page scraping after equivalence testing.
+- **Do not do yet:** rewrite the taxonomy, hide ambiguous matches, import private archives, or physically migrate every source file before testing the product. The versioned store has replaced page scraping in the active Atlas. Older pages remain available as historical evidence.
 
 ## First pilot and next gates
 
 1. **Implemented prototype: HVAC.** One answer from a hot room to design: the heat sources determine what data the engineer checks, those inputs produce a Load Report, and the report informs system selection and Design Drawings. The difference between consultant drawings and contractor Shop Drawings stays in the answer. AutoCAD implementation details are not a required step here. The report states where the checked sources stop: no worked case joining room data, numbers and drawings.
 2. **Second pilot, different shape:** start with “I need to explain how something works visually.” Reuse existing Design, Diagrams and Computing records; compare drawing a line in CAD with using a line to convey meaning in a diagram. Check that the same record can serve multiple contexts without forcing the same route.
 3. **Consolidate the entry points:** add stable backlinks from reviewed product pages into these paths; do not redirect or remove archives until destinations have a clear equivalent.
-4. **Maintain the data:** export the public shared index with version and provenance checks; move only compatible readers. Use open issue IDs for gaps instead of generating a second registry.
+4. **Maintain the data:** edit the shared store and use the single Atlas backlog. The historical import is an auditable seed, not a sync that overwrites ongoing work.
 
 **Done means:** the user can understand both pilot answers without visiting any project, then open source records when needed and tell the difference between supported, provisional and missing content. Record counts and a common look are not acceptance criteria.

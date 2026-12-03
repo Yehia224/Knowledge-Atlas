@@ -5,7 +5,7 @@ From the repository root, run `python3 -m http.server 8000` and open `/atlas/`.
 Run `node atlas/test.mjs` for ID preservation, relationship integrity, search and scope checks. With Playwright and Chromium installed, run `node atlas/browser.test.cjs` against that server. Set `ATLAS_TEST_URL` to the base URL or `ATLAS_CHROMIUM_PATH` for a specific browser executable.
 
 ## What is unified
-- Search, Canvas, topics, project browsing and record detail use the same in-memory index. A URL's `id` selects the same record in every view. Data adapters read already-published snapshots, not raw private archives.
+- Search, Canvas and topics read one versioned knowledge store. A URL's `id` selects the same record in every view.
 - The homepage sends new exploration and search to the shared interface. Historical routes, source pages, experiments and approved artefacts were left in place.
 - The historical graph keeps every old ID, relationship and approval status. An explicit Canvas link to an exactly matching historic record reuses its ID; otherwise the source-specific Canvas record keeps its own ID. The model does not merge records merely because their names resemble each other.
 - One project register links World of Work, Energy, Research, Unified Atlas, Forest/MEP, Design Workflow, the HVAC Lab and MD Protocol Collection. Local indexed records and historical references are different: a source link is not a claim that a whole upstream repository was imported.
@@ -21,10 +21,14 @@ Run `node atlas/test.mjs` for ID preservation, relationship integrity, search an
 - The `W:hvac_design_engineer` Role and `E:n_work_roles_01` Occupation have a reversible possible-overlap link, not a synonym or a canonical merge. Their original classifications, IDs and owner-approval status are untouched.
 - AutoCAD retains one focus ID when changing between Article, Consultant and Automation contexts. Those context examples remain provisional.
 - The missing original 441-node HVAC corpus identified in the recovery record was not retroactively reconstructed. Coverage by record count is neither completeness nor user approval.
-- Next data-maintenance milestone: move public datasets to versioned JSON exports under an explicit migration, with legacy pages consuming those exports, once byte/semantic compatibility is verified. This build performs unification at the read layer without destructively migrating the historical pages.
+- Superseded for the active Atlas: the store migration below replaces the original live adapters. Legacy pages remain historical.
 
 ## Product unification pilot
 - [One-product model and acceptance gates](PROJECT_MODEL.md): one question, one complete supported answer; collections remain provenance, not required stops.
 - Replaced the split HVAC cards with a continuous answer linking heat inputs, load calculation, system selection and the role and deliverable at each point. Sources and related records are optional and the answer says where the examples are incomplete.
 - The answer does not make AutoCAD a mandatory design step, does not conflate design drawings with shop drawings, and does not modify or approve original records or G03/G04/G08.
 - Tests check the answer stands on its own before opening any source, then verify supporting links and historical record integrity.
+
+## Structural consolidation
+- The active Atlas reads the normalized public records and relations in `atlas/knowledge/`; runtime no longer depends on seven historical files or pages. The initializer refuses to overwrite an existing store. The original material and its status are unchanged.
+- The products previously labelled as projects act as historical references. Current work shares [one backlog](BACKLOG.md) and one dataset; private originals are not migrated.

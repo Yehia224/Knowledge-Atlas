@@ -1,13 +1,25 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {buildAtlas,normalize,isBrowse} from './model.mjs';
+import {buildAtlas,normalize,isBrowse,parseJSONL} from './model.mjs';
 import {verifyJourneys,journeys} from './journeys.mjs';
+import {readHistoricalInputs,recoverHistoricalAtlas} from './import-history.mjs';
 const get = path => readFileSync(new URL('../'+path,import.meta.url),'utf8');
-const json = path => JSON.parse(get(path));
-const embedded = path => JSON.parse(get(path).match(/<script [^>]*type=["']application\/json["'][^>]*>([\s\S]*?)<\/script>/)[1]);
-const historic=embedded('explore.html');
-const model=buildAtlas({historic,context:json('canvas/shared-data.json'),hvac:embedded('topics/hvac.html'),
- workspaces:embedded('workspaces.html'),projects:json('projects.json'),terms:json('terminology/terms.json'),sources:json('sources/library.json')});
+const json=path=>JSON.parse(get(path));
+const manifest=json('atlas/knowledge/manifest.json');
+const all=kind=>manifest.files[kind].flatMap(n=>parseJSONL(get('atlas/knowledge/'+n)));
+const records=all('records'),relations=all('relations');
+const model=buildAtlas({records,relations,manifest});
+const original=readHistoricalInputs();
+const historic=original.historic;
+const source=recoverHistoricalAtlas(original);
+const same=xs=>new Set(xs.map(x=>x.id));
+for(const field of ['records','relations']) {
+ const active=same(field==='records'?records:relations);
+ for(const r of source[field])assert(active.has(r.id),'Missing imported '+r.id);
+}
+assert.throws(()=>buildAtlas({records:[...records,records[0]],relations,manifest}),/duplicate record/);
+assert.throws(()=>buildAtlas({records,relations:[...relations,{id:'test:dangling',subject:'missing',object:records[0].id,predicate:'links'}],manifest}),/duplicate relation/);
+assert.equal(model.nodes.get('W:cooling_loads').source,new URL('../explore.html#W%3Acooling_loads',import.meta.url).href);
 verifyJourneys(model);
 const valid=journeys.hvac;
 assert.throws(()=>verifyJourneys(model,{hvac:{...valid,links:[['Missing','INVALID','hvac']]}}),/Unknown record/);

@@ -39,7 +39,22 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  await page.getByRole('link',{name:/Search within/}).click();
  assert.match(page.url(),/parent=W%3Aworld/);
  await page.locator('.hit').first().waitFor();
+ // Runtime must succeed even when every legacy data surface is unavailable.
+ const standalone=await browser.newPage();
+ const oldData=new Set(['explore.html','topics/hvac.html','canvas/shared-data.json','workspaces.html','projects.json','terminology/terms.json','sources/library.json']);
+ const attempted=[];
+ await standalone.route('**/*',route=>{
+   const clean=new URL(route.request().url()).pathname.replace(new URL(root).pathname.replace(/\/$/,'')+'/','');
+   if(oldData.has(clean)){attempted.push(clean);return route.abort();}
+   return route.continue();
+ });
+ await standalone.goto(root+'/atlas/?topic=hvac');
+ await standalone.getByRole('region',{name:'Unified HVAC answer'}).waitFor();
+ await standalone.locator('.hit').first().waitFor();
+ assert.deepEqual(attempted,[]);
+ await standalone.close();
  await page.goto(root+'/atlas/?view=projects');
+ await page.getByRole('heading',{name:'Project History',exact:true}).waitFor();
  await page.getByRole('link',{name:/Design Workflow/}).click();
  await page.locator('.detail').getByText('P:design',{exact:true}).waitFor();
  assert(await page.locator('.hit').count()>2);
