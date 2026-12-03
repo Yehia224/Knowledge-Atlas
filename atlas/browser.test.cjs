@@ -48,15 +48,20 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  await mobile.goto(root+'/atlas/');
  await mobile.getByRole('link',{name:/MEP & HVAC/}).click();
  await mobile.locator('.topichead').getByRole('heading',{name:'HVAC',exact:true}).waitFor();
- const journey=mobile.getByRole('region',{name:'Guided HVAC example'});
+ const journey=mobile.getByRole('region',{name:'Unified HVAC answer'});
  await journey.getByRole('heading',{name:'From a hot room to an HVAC design'}).waitFor();
- assert.equal(await journey.locator('.journey-step').count(),4);
- await journey.getByRole('link',{name:'Cooling Load Calculation',exact:true}).click();
- await mobile.locator('.detail').getByText('E:n_work_deliverables_02',{exact:true}).waitFor();
- await mobile.getByRole('link',{name:'Back to the HVAC example'}).click();
- await journey.getByRole('link',{name:'AutoCAD · Consultant',exact:true}).click();
- await mobile.locator('.detail').getByText('C:autocad',{exact:true}).waitFor();
- assert.match(mobile.url(),/topic=consultant/);
+ assert.equal(await journey.count(),1);
+ assert.equal(await journey.locator('.journey-step').count(),3);
+ for(const phrase of ['الشبابيك','Cooling Load','Load Report','Design Drawings','Shop Drawings']) {
+  assert((await journey.locator('.journey-steps').innerText()).includes(phrase));
+ }
+ const link=journey.getByRole('link',{name:'Cooling & Heating Load Calculation',exact:true});
+ assert.equal(await link.isVisible(),false);
+ await journey.getByText('Sources & related records',{exact:true}).click();
+ await link.click();
+ await mobile.locator('.detail').getByText('W:cooling_loads',{exact:true}).waitFor();
+ await mobile.getByRole('link',{name:'Back to the HVAC answer'}).click();
+ await journey.waitFor();
  await mobile.locator('.hit').first().waitFor();
  assert(await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
 

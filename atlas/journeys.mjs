@@ -1,39 +1,52 @@
-// A journey is an editorial sequence, not a set of new graph edges or a taxonomy.
+// One reader-facing answer per question. Existing records and sources are supporting evidence.
 export const journeys = {
  hvac: {
-  title: 'From a hot room to an HVAC design',
-  intro: 'أوضة حرّانة. إزاي مهندس الـ HVAC ينتقل من فهم المشكلة لقرار تصميم ورسم يوضح القرار؟',
-  outcome: 'في آخر المسار هتعرف تفرق بين الأساس العلمي، الـ Calculation، دور المهندس، والـ Drawing. ده مثال تعليمي، مش تسلسل إلزامي لكل مشروع.',
-  steps: [
-   { world:'Energy · Concept', question:'الحرارة بتدخل الأوضة إزاي؟',
-     explanation:'الـ Heat Transfer بيفسّر جزء من اللي بيحصل. قبل ما تختار جهاز، فرّق بين فهم انتقال الحرارة وبين حساب الحمل.',
-     links:[['Heat & Mass Transfer','E:n_science_physics_03','hvac']],
-     source:['HVAC pilot: scientific prerequisites','../topics/hvac.html'] },
-   { world:'Engineering · Calculation', question:'المكان محتاج تبريد قد إيه؟',
-     explanation:'الـ Cooling Load Calculation بيقدّر الحمل تحت ظروف تصميم محددة. الناتج مش قياس للـ Thermal Comfort؛ دي مسألة تانية، والربط القديم متسجل للمراجعة.',
-     links:[['Cooling Load Calculation','E:n_work_deliverables_02','hvac']],
-     source:['ASHRAE Fundamentals · Chapters 9, 17 and 18','https://www.ashrae.org/technical-resources/publications-library/ashrae-handbook/table-of-contents-2025-ashrae-handbook-fundamentals'] },
-   { world:'World of Work · Role', question:'مين بيستخدم الحساب عشان ياخد قرار؟',
-     explanation:'في المثال ده، الـ HVAC Design Engineer بيراجع المدخلات ويستخدم نتيجة الحساب ضمن قرار التصميم. سجل الـ Role وسجل الـ Occupation مش مدموجين، وحدود المسؤولية بتختلف حسب المشروع.',
-     links:[['HVAC Design Engineer','W:hvac_design_engineer','hvac'],['HVAC System Selection','W:system_selection','hvac']],
-     source:['ASHRAE HVAC Design Pathway','https://www.ashrae.org/professional-development/learning-pathways/hvac-design'] },
-   { world:'Computing & Design · Tool and output', question:'إزاي القرار يظهر في رسم؟',
-     explanation:'الـ Drawing بيوصل قرار التصميم للناس التانية. AutoCAD أداة ممكن تُستخدم في الرسم، مش طريقة حساب الحمل. والـ Shop Drawings كوثيقة غير شغل إعدادها، ومش شرط مسؤولية نفس الدور.',
-     links:[['AutoCAD · Consultant','C:autocad','consultant'],['HVAC Shop Drawings · document','E:n_work_deliverables_03','hvac']],
-     source:['HVAC pilot: G03, document vs work','../topics/hvac.html'] }
+  id:'hvac-hot-room-to-design',
+  title:'From a hot room to an HVAC design',
+  question:'الأوضة حرّانة. مهندس الـ HVAC بيحوّل المشكلة دي لقرار تصميم إزاي؟',
+  intro:'مش بيبدأ باختيار جهاز. الأول بيحدد ظروف التصميم وبيحسب الـ Cooling Load، وبعدين يستخدم النتيجة عشان يختار النظام ويطلع الـ Design Drawings.',
+  steps:[
+   { title:'افهم الأوضة قبل ما تحسب',
+     explanation:'مهندس التصميم بيراجع مساحة الأوضة واتجاهها والحيطان والشبابيك، ومين بيستخدمها وإمتى. بيعمل كده عشان يفرّق بين تأثير الجو والشمس من برّه، وتأثير الناس والإضاءة والأجهزة من جوّه، وتأثير الهوا اللي داخل الأوضة.',
+     evidence:['loads','role'] },
+   { title:'حوّل المدخلات لـ Cooling Load',
+     explanation:'بعد تحديد الظروف اللي عايز يحافظ عليها جوّه، المهندس بيقدّر الحمل اللي النظام لازم يتعامل معاه عند ظروف التصميم. ده مش قياس للـ Thermal Comfort. المخرج هنا Load Report يوضح الحساب، مش اسم الجهاز اللي هنركّبه.',
+     evidence:['loads','workflow'] },
+   { title:'استخدم نتيجة الحساب عشان تختار وتصمّم',
+     explanation:'الـ Load Report بيدي المهندس أساس لاختيار النظام والسعة، لكن القرار بياخد في الاعتبار كمان المساحة والتحكم والصيانة. في المثال المهني عندنا، الاستشاري بيطلع الـ Design Drawings، والـ Technical Office عند المقاول بيحوّل التصميم لتفاصيل تنفيذ في الـ Shop Drawings.',
+     evidence:['workflow','role'] }
+  ],
+  outcome:'الموجود بيشرح العملية، لكن مفيش في المصادر دي مثال واحد متكامل للأوضة بمدخلات وأرقام وحساب ورسم. عشان كده مافيش هنا سعة مقترحة أو جهاز محدد.',
+  sources:{
+   loads:['World of Work: load calculation record (archive)','../explore.html#W%3Acooling_loads'],
+   workflow:['HVAC Design-to-Operation Lifecycle','../explore.html#W%3Ahvac_lifecycle'],
+   role:['MEP: work, roles and drawing outputs','../articles/mep.html#roles']
+  },
+  links:[
+   ['Cooling & Heating Load Calculation','W:cooling_loads','hvac'],
+   ['HVAC Design Engineer','W:hvac_design_engineer','hvac'],
+   ['HVAC System Selection','W:system_selection','hvac'],
+   ['HVAC Shop Drawings · document','E:n_work_deliverables_03','hvac']
   ]
  }
 };
 
-export function verifyJourneys(model, specs=journeys) {
- for (const [topic, journey] of Object.entries(specs)) {
-  if (!model.topics[topic] || !journey.title || !journey.intro || !journey.outcome || !journey.steps?.length) throw Error('Incomplete journey: '+topic);
-  for (const step of journey.steps) {
-   if (!step.world || !step.question || !step.explanation || !step.links?.length || !step.source?.[0] ||
-       !/^https:\/\/|^\.\.\//.test(step.source[1]??'')) throw Error('Untraceable step in '+topic);
-   for (const [name,id,scope] of step.links) {
-    if (!name || !model.nodes.has(id) || !model.topics[scope]?.ids.has(id)) throw Error('Unknown record or wrong view: '+id+' in '+scope);
-   }
+export function verifyJourneys(model,specs=journeys) {
+ const seen=new Set();
+ for (const [topic,j] of Object.entries(specs)) {
+  if (!model.topics[topic] || !j.id || !j.title || !j.question || !j.intro || !j.outcome || !j.steps?.length || !j.links?.length || !Object.keys(j.sources??{}).length)
+   throw Error('Incomplete answer: '+topic);
+  if(seen.has(j.id))throw Error('Duplicate answer: '+j.id);
+  seen.add(j.id);
+  for(const [name,url] of Object.values(j.sources)) {
+   if(!name||!/^https:\/\/|^\.\.\//.test(url??''))throw Error('Untraceable source in '+j.id);
+  }
+  for (const step of j.steps) {
+   if (!step.title || !step.explanation || !step.evidence?.length || step.evidence.some(id=>!Object.hasOwn(j.sources,id)))
+    throw Error('Untraceable step in '+j.id);
+  }
+  for (const [name,id,scope] of j.links) {
+   if (!name || !model.nodes.has(id) || !model.topics[scope]?.ids.has(id)) throw Error('Unknown record or wrong view: '+id+' in '+scope);
   }
  }
 }

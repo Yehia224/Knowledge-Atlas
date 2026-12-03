@@ -1,6 +1,6 @@
 # Knowledge Atlas: one product, several ways in
 
-**Purpose:** Start with a real question, understand how the pieces fit, and follow any of them to its existing record, evidence and unresolved questions. A folder full of independent atlases or a Canvas full of connected labels is not enough.
+**Purpose:** Start with a real question, understand how the pieces fit, and follow any of them to its existing record, evidence and unresolved questions. Each question has one user-facing answer. The answer connects the reason, the work, the decision and the responsible role where they matter. Project boundaries belong in provenance, not in the reader's path.
 
 ## What belongs where
 
@@ -22,8 +22,8 @@ Computing & Automation is a cross-domain view: AutoCAD, CAD automation and techn
 1. Start with a question a learner can ask. Specify what they should be able to explain or do afterward.
 2. Answer it with existing records first. Record the link as a **concept**, **activity**, **role**, **tool**, **output**, or another appropriate type. Keep a path of study distinct from a graph relation.
 3. If an existing relation misleads the lesson, qualify it in the lesson and point to the existing evidence register. Do not silently delete it or treat an unresolved correction as canonical.
-4. Put the learning sequence in a small guided path that jumps to the shared records, including at least one useful transition between worlds. Search and Canvas remain alternate ways to find those same records.
-5. Test using the actual question on desktop and mobile; make sure the records resolve, the rationale is visible without opening the graph, and the sources and uncertainty travel with the result.
+4. Write the complete supported answer in one place. Weave the scientific reason, the practical work and the responsible role into the same explanation, rather than making the reader assemble them. Put records and source links in an optional evidence section. Name the exact missing piece when the sources cannot carry the answer further.
+5. Test using the actual question on desktop and mobile: with all source links unopened, can the reader explain the cause, the action, who does it and what comes out? Check citations and stable record links separately. Do not require a contribution from every collection.
 
 ## Decision boundaries
 
@@ -33,9 +33,9 @@ Computing & Automation is a cross-domain view: AutoCAD, CAD automation and techn
 
 ## First pilot and next gates
 
-1. **Implemented prototype: HVAC.** Hot room → Heat & Mass Transfer → Cooling Load Calculation → design role and system selection → drawing and tool. The individual links resolve to existing records; the order is illustrative. Existing HVAC evidence gaps G03 (document vs preparing it), G04 (load vs comfort) and G08 (role vs occupation) are handled explicitly without changing the originals.
+1. **Implemented prototype: HVAC.** One answer from a hot room to design: the heat sources determine what data the engineer checks, those inputs produce a Load Report, and the report informs system selection and Design Drawings. The difference between consultant drawings and contractor Shop Drawings stays in the answer. AutoCAD implementation details are not a required step here. The report states where the checked sources stop: no worked case joining room data, numbers and drawings.
 2. **Second pilot, different shape:** start with “I need to explain how something works visually.” Reuse existing Design, Diagrams and Computing records; compare drawing a line in CAD with using a line to convey meaning in a diagram. Check that the same record can serve multiple contexts without forcing the same route.
 3. **Consolidate the entry points:** add stable backlinks from reviewed product pages into these paths; do not redirect or remove archives until destinations have a clear equivalent.
 4. **Maintain the data:** export the public shared index with version and provenance checks; move only compatible readers. Use open issue IDs for gaps instead of generating a second registry.
 
-**Done means:** the user can follow both pilots from a real question to an understandable result, open the same knowledge from the relevant worlds, and tell the difference between verified, provisional and missing content. Record counts and a common look are not acceptance criteria.
+**Done means:** the user can understand both pilot answers without visiting any project, then open source records when needed and tell the difference between supported, provisional and missing content. Record counts and a common look are not acceptance criteria.

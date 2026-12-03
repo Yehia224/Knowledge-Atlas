@@ -24,7 +24,7 @@ Run `node atlas/test.mjs` for ID preservation, relationship integrity, search an
 - Next data-maintenance milestone: move public datasets to versioned JSON exports under an explicit migration, with legacy pages consuming those exports, once byte/semantic compatibility is verified. This build performs unification at the read layer without destructively migrating the historical pages.
 
 ## Product unification pilot
-- [One-product model and acceptance gates](PROJECT_MODEL.md): separates source collections, learning paths, contextual lenses and product delivery.
-- HVAC has a four-step guided path that links six existing IDs across scientific, engineering, professional and computing contexts. No new entities or graph relationships are asserted by this editorial sequence.
-- Existing register issues G03, G04 and G08 are acknowledged in the relevant steps. They remain open in the register; this is a practical mitigation, not approval to rewrite any source record.
-- Journey validation rejects missing IDs and incorrect context membership. The browser test follows the HVAC calculation and crosses into the Consultant view of the shared AutoCAD record at mobile width.
+- [One-product model and acceptance gates](PROJECT_MODEL.md): one question, one complete supported answer; collections remain provenance, not required stops.
+- Replaced the split HVAC cards with a continuous answer linking heat inputs, load calculation, system selection and the role and deliverable at each point. Sources and related records are optional and the answer says where the examples are incomplete.
+- The answer does not make AutoCAD a mandatory design step, does not conflate design drawings with shop drawings, and does not modify or approve original records or G03/G04/G08.
+- Tests check the answer stands on its own before opening any source, then verify supporting links and historical record integrity.

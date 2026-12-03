@@ -56,7 +56,7 @@ function home(view){
  const cards=gardens.map(g=>card({name:g.name,description:g.caption,count:g.count+' records',icon:g.icon},
   g.topic?{view,topic:g.topic,id:model.topics[g.topic].focus}:{view,garden:g.id}));
  return section('Explore a world',intro,div('cards',cards),
-  section('Try an example',p('Same record. Different ways in.',{class:'muted'}),div('topic-links',['hvac','autocad','temperature','line'].map(id=>topicLink(id,view,view==='graph')))));
+  section('Try an example',null,div('topic-links',nav(journeys.hvac.title,{view:'explore',topic:'hvac',id:model.topics.hvac.focus},'chip',{}),['autocad','temperature','line'].map(id=>topicLink(id,view,view==='graph')))));
 }
 function projectsView(){
  return section('Project Maps',rtl('ابدأ بمشروع، افتح سجلاته، وارجع للأصل. حالة كل مشروع زي ما هي في سجلّه.'),
@@ -68,11 +68,14 @@ function journeyPanel(key){
  const j=journeys[key];
  if(!j||state.q||state.origin||state.type||state.view==='graph'||(state.id&&state.id!==model.topics[key]?.focus))return null;
  const list=el('ol',{class:'journey-steps'},j.steps.map((s,i)=>el('li',{class:'journey-step'},
-   el('span',{class:'badge'},(i+1)+' · '+s.world),el('h4',{dir:'rtl',lang:'ar'},s.question),rtl(s.explanation),
-   div('topic-links',s.links.map(([text,id,topic])=>nav(text,{view:'explore',topic,id},'chip',{}))),
-   div('journey-source',ext('Source · '+s.source[0],s.source[1])))));
- return el('section',{class:'journey','aria-label':'Guided HVAC example'},el('h3',{},j.title),rtl(j.intro),
-   list,rtl(j.outcome));
+   el('h4',{dir:'rtl',lang:'ar'},(i+1)+'. '+s.title),rtl(s.explanation))));
+ const refs=el('details',{class:'details-toggle journey-references'},
+   el('summary',{},'Sources & related records'),
+   el('ul',{class:'source-links'},Object.values(j.sources).map(([name,url])=>el('li',{},ext(name,url)))),
+   div('topic-links',j.links.map(([text,id,topic])=>nav(text,{view:'explore',topic,id},'chip',{}))));
+ return el('section',{class:'journey','aria-label':'Unified HVAC answer','data-answer':j.id},
+   el('h3',{},j.title),el('p',{class:'journey-question',dir:'rtl',lang:'ar'},j.question),
+   rtl(j.intro),list,el('p',{class:'journey-limit',dir:'rtl',lang:'ar'},j.outcome),refs);
 }
 function topicHeading(){
  const t=model.topics[state.topic];
@@ -86,7 +89,7 @@ function topicHeading(){
   }
  }
  const guide=journeyPanel(state.topic);if(guide)b.append(guide);
- if(state.topic==='hvac'&&state.id&&state.id!==t.focus)b.append(nav('Back to the HVAC example',{id:t.focus,q:null,origin:null,type:null,page:null,ring:null}));
+ if(state.topic==='hvac'&&state.id&&state.id!==t.focus)b.append(nav('Back to the HVAC answer',{id:t.focus,q:null,origin:null,type:null,page:null,ring:null}));
  if(t.source) b.append(ext(state.topic==='hvac'?'Original HVAC working record and evidence':'Original perspective',t.source));
  if(t.gaps?.length){
    const notes=t.gaps.map(row=>el('li',{},el('strong',{},row[0]+' · '+row[1]),p(row[3],{dir:'auto'}),div('tags',el('span',{class:'badge warn'},row[2]),model.nodes.has(row[4])?nav('Affected record',{id:row[4],ring:null}):null)));
