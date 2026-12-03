@@ -2,9 +2,9 @@
   {
     "id": "heat-to-design",
     "title": "From heat flow to a design decision",
-    "question": "فرق الـ Temperature فين بيدخل في شغل تصميم HVAC؟",
-    "intro": "ابدأ باللي بيحصل في الحائط، ووصل للحساب وقرار اختيار النظام من غير ما تتعامل مع الحمل كأنه مقاس جهاز جاهز.",
-    "limit": "السلسلة بتشرح مسار قرار. مش حالة رقمية مكتملة، ومفيش قيمة تصميم أو سعة جهاز مستنتجة منها.",
+    "question": "الـ Temperature Difference بيدخل في الـ HVAC Design إزاي؟",
+    "intro": "ابدأ بالـ Heat Transfer خلال الحائط، وشوف إزاي ده يدخل في الـ Cooling Load Calculation، وإزاي النتيجة تساعد في الـ System Selection. الـ Cooling Load مش هو الـ Equipment Capacity.",
+    "limit": "المسار ده بيوضح العلاقة بين الخطوات، مش Worked Example فيه أرقام أو Equipment Capacity مقترحة.",
     "steps": [
       {
         "edge": "A:temperature-comparison",
@@ -31,9 +31,9 @@
   {
     "id": "temperature-reading",
     "title": "From a sensor to a defensible reading",
-    "question": "إزاي أفرّق بين الـ Temperature وبين الرقم اللي ظهر من الـ Sensor؟",
-    "intro": "تقدر تبدأ من نفس Temperature اللي ظهر في التصميم، لكن هنا السؤال عن التحقق من القراءة، مش حساب الحمل.",
-    "limit": "ده مسار لفهم القراءة. اختيار الأداة والمعايرة وحدود القبول بيرجعوا لحالة القياس نفسها.",
+    "question": "إزاي أفرّق بين الـ Temperature وبين الـ Sensor Reading؟",
+    "intro": "بنفتح نفس Temperature اللي ظهر في الـ HVAC Design، بس هنا بنسأل هل الـ Sensor Reading ينفع نعتمد عليها، مش هنحسب الـ Cooling Load.",
+    "limit": "المسار بيوضح إزاي تفهم الـ Sensor Reading. اختيار الـ Sensor وطريقة الـ Calibration والـ Acceptance Criteria بيتحددوا حسب الحالة.",
     "steps": [
       {
         "edge": "A:temperature-measurement",
@@ -52,14 +52,14 @@
   {
     "id": "meaning-to-cad",
     "title": "From a diagram’s meaning to a CAD object",
-    "question": "لما أعمل Line في Diagram، إيه الفرق بين المعنى اللي اخترته والأمر اللي رسمه؟",
-    "intro": "ابدأ من اللي عايز توصّله للقارئ. وجود خط مرسوم مش معناه إن البرنامج اختار وظيفته في الشرح.",
-    "limit": "AutoCAD مثال هنا مش شرط. تقدر تعمل Diagram بأداة تانية ونفس قرار التواصل يفضل موجود.",
+    "question": "في الـ Diagram، إيه الفرق بين وظيفة الـ Visual Line وبين الـ LINE Command اللي بيرسمه؟",
+    "intro": "ابدأ من اللي عايز توصّله للقارئ. وجود CAD Line Object في الرسم مش معناه إن البرنامج اختار وظيفة الـ Visual Line في الشرح.",
+    "limit": "AutoCAD هنا مثال، مش شرط. تقدر تعمل الـ Diagram بأداة تانية من غير ما تغيّر المعنى اللي عايز توصّله.",
     "steps": [
       {
         "edge": "C:edge-75",
         "from": "C:diagram",
-        "note": "خط في Diagram ممكن يربط عناصر. القارئ محتاج يفهم الرابط معناه إيه.",
+        "note": "الـ Visual Line في Diagram ممكن يربط بين Nodes. المهم توضح للقارئ الرابط معناه إيه.",
         "source": "@atlas/lessons/visual-examples.html#diagram"
       },
       {
@@ -69,13 +69,13 @@
       {
         "edge": "C:edge-35",
         "from": "C:cad-line",
-        "note": "لو استخدمت AutoCAD، أمر LINE ممكن ينشئ الـ Object. إحنا هنا بنتتبع الأداة عكس اتجاه العلاقة المكتوب.",
+        "note": "لو استخدمت AutoCAD، الـ LINE Command ممكن ينشئ CAD Line Object. هنا بنمشي من الـ Object للأمر اللي أنشأه، عكس اتجاه العلاقة.",
         "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-MAC-Core/files/GUID-9421191D-F461-41BE-AC14-5D4FFB07178D.htm"
       },
       {
         "edge": "C:edge-34",
         "from": "C:line-command",
-        "note": "AutoCAD بيوفّر الأمر. هو بينفّذ الرسم، لكن قرار استخدام الخط لشرح علاقة مش وظيفة الأمر.",
+        "note": "AutoCAD بيوفّر الـ LINE Command. هو بيعمل الـ Object، لكن إنت اللي بتحدد الـ Visual Line هيوصل معنى إيه.",
         "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-MAC-Core/files/GUID-9421191D-F461-41BE-AC14-5D4FFB07178D.htm"
       }
     ]

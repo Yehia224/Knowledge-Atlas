@@ -14,7 +14,9 @@ const el=(tag,attrs={},...kids)=>{
 const div=(c,...kids)=>el('div',{class:c},...kids);
 const p=(text,attrs={})=>el('p',attrs,text);
 const title=(t)=>el('h2',{},t);
-const rtl=(t)=>p(t,{dir:'rtl',lang:'ar',class:'lede'});
+// Isolate English terminology inside Egyptian Arabic without changing the displayed text.
+const mixed=t=>String(t??'').split(/([A-Za-z][A-Za-z0-9]*(?:[ -][A-Za-z0-9]+)*)/g).map((part,i)=>i%2?el('bdi',{dir:'ltr',lang:'en'},part):part);
+const rtl=(t)=>el('p',{dir:'rtl',lang:'ar',class:'lede'},mixed(t));
 function path(patch={},base=state){
  const data={...base,...patch}, s=new URLSearchParams();
  for(const k of keys)if(data[k])s.set(k,data[k]);
@@ -66,8 +68,8 @@ function tracesView(){
     rtl(s.note),div('trace-source',el('span',{class:'badge warn'},label(e.status??e.layer)),ext('Source ↗',s.source)));
  });
  return div('traces-shell',heading,el('article',{class:'journey','aria-label':'Knowledge connection path'},
-   el('h3',{},t.title),el('p',{class:'journey-question',dir:'rtl',lang:'ar'},t.question),rtl(t.intro),el('ol',{class:'trace-steps'},steps),
-   el('p',{class:'journey-limit',dir:'rtl',lang:'ar'},t.limit)));
+   el('h3',{},t.title),el('p',{class:'journey-question',dir:'rtl',lang:'ar'},mixed(t.question)),rtl(t.intro),el('ol',{class:'trace-steps'},steps),
+   el('p',{class:'journey-limit',dir:'rtl',lang:'ar'},mixed(t.limit))));
 }
 function home(view){
  const intro=view==='graph'?rtl('اختار موضوع واتنقّل من Node للتانية. تقدر كمان تبحث بالاسم وتفتح أي نتيجة على الـ Canvas.'):
@@ -87,14 +89,14 @@ function journeyPanel(key){
  const j=journeys[key];
  if(!j||state.q||state.origin||state.type||state.view==='graph'||(state.id&&state.id!==model.topics[key]?.focus))return null;
  const list=el('ol',{class:'journey-steps'},j.steps.map((s,i)=>el('li',{class:'journey-step'},
-   el('h4',{dir:'rtl',lang:'ar'},(i+1)+'. '+s.title),rtl(s.explanation))));
+   el('h4',{dir:'rtl',lang:'ar'},mixed((i+1)+'. '+s.title)),rtl(s.explanation))));
  const refs=el('details',{class:'details-toggle journey-references'},
    el('summary',{},'Sources & related records'),
    el('ul',{class:'source-links'},Object.values(j.sources).map(([name,url])=>el('li',{},ext(name,url)))),
    div('topic-links',j.links.map(([text,id,topic])=>nav(text,{view:'explore',topic,id},'chip',{}))));
  return el('section',{class:'journey','aria-label':'Unified HVAC answer','data-answer':j.id},
-   el('h3',{},j.title),el('p',{class:'journey-question',dir:'rtl',lang:'ar'},j.question),
-   rtl(j.intro),list,el('p',{class:'journey-limit',dir:'rtl',lang:'ar'},j.outcome),refs);
+   el('h3',{},j.title),el('p',{class:'journey-question',dir:'rtl',lang:'ar'},mixed(j.question)),
+   rtl(j.intro),list,el('p',{class:'journey-limit',dir:'rtl',lang:'ar'},mixed(j.outcome)),refs);
 }
 function topicHeading(){
  const t=model.topics[state.topic];

@@ -3,20 +3,20 @@ export const journeys = {
  hvac: {
   id:'hvac-hot-room-to-design',
   title:'From a hot room to an HVAC design',
-  question:'الأوضة حرّانة. مهندس الـ HVAC بيحوّل المشكلة دي لقرار تصميم إزاي؟',
-  intro:'مش بيبدأ باختيار جهاز. الأول بيحدد ظروف التصميم وبيحسب الـ Cooling Load، وبعدين يستخدم النتيجة عشان يختار النظام ويطلع الـ Design Drawings.',
+  question:'الأوضة حرّانة. الـ HVAC Design Engineer بيحوّل المشكلة دي لقرار تصميم إزاي؟',
+  intro:'مش بيبدأ باختيار جهاز. الأول بيحدد الـ Design Conditions وبيحسب الـ Cooling Load. النتيجة بتساعده في الـ System Selection قبل ما يطلع الـ Design Drawings.',
   steps:[
    { title:'افهم الأوضة قبل ما تحسب',
-     explanation:'مهندس التصميم بيراجع مساحة الأوضة واتجاهها والحيطان والشبابيك، ومين بيستخدمها وإمتى. بيعمل كده عشان يفرّق بين تأثير الجو والشمس من برّه، وتأثير الناس والإضاءة والأجهزة من جوّه، وتأثير الهوا اللي داخل الأوضة.',
+     explanation:'الـ HVAC Design Engineer بيراجع مساحة الأوضة واتجاهها والحيطان والشبابيك، ومين بيستخدمها وإمتى. بيعمل كده عشان يفرّق بين تأثير الجو والشمس من برّه، وتأثير الناس والإضاءة والأجهزة من جوّه، وتأثير الهوا اللي داخل الأوضة.',
      evidence:['loads','role'] },
    { title:'حوّل المدخلات لـ Cooling Load',
-     explanation:'بعد تحديد الظروف اللي عايز يحافظ عليها جوّه، المهندس بيقدّر الحمل اللي النظام لازم يتعامل معاه عند ظروف التصميم. ده مش قياس للـ Thermal Comfort. المخرج هنا Load Report يوضح الحساب، مش اسم الجهاز اللي هنركّبه.',
+     explanation:'بعد تحديد الظروف اللي عايز يحافظ عليها جوّه، المهندس بيقدّر الـ Cooling Load عند الـ Design Conditions. ده مش مقياس للـ Thermal Comfort. اللي بيطلع هنا Load Report يوضح الحساب، مش اسم الجهاز اللي هنركّبه.',
      evidence:['loads','workflow'] },
    { title:'استخدم نتيجة الحساب عشان تختار وتصمّم',
-     explanation:'الـ Load Report بيدي المهندس أساس لاختيار النظام والسعة، لكن القرار بياخد في الاعتبار كمان المساحة والتحكم والصيانة. في المثال المهني عندنا، الاستشاري بيطلع الـ Design Drawings، والـ Technical Office عند المقاول بيحوّل التصميم لتفاصيل تنفيذ في الـ Shop Drawings.',
+     explanation:'الـ Load Report بيدي المهندس أساس للـ System Selection وتحديد الـ Equipment Capacity، لكن القرار بياخد في الاعتبار كمان المساحة والتحكم والصيانة. في المثال المهني عندنا، الاستشاري بيطلع الـ Design Drawings، والـ Technical Office عند المقاول بيحوّل التصميم لتفاصيل تنفيذ في الـ Shop Drawings.',
      evidence:['workflow','role'] }
   ],
-  outcome:'الموجود بيشرح العملية، لكن مفيش في المصادر دي مثال واحد متكامل للأوضة بمدخلات وأرقام وحساب ورسم. عشان كده مافيش هنا سعة مقترحة أو جهاز محدد.',
+  outcome:'الموجود بيشرح العملية، لكن مفيش في المصادر دي مثال واحد متكامل للأوضة بمدخلات وأرقام وحساب ورسم. عشان كده مافيش Equipment Capacity مقترحة أو جهاز محدد.',
   sources:{
    loads:['World of Work: load calculation record (archive)','../explore.html#W%3Acooling_loads'],
    workflow:['HVAC Design-to-Operation Lifecycle','../explore.html#W%3Ahvac_lifecycle'],

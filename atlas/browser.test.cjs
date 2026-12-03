@@ -87,6 +87,8 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  await details.getByText('C:temperature',{exact:true}).waitFor();
  await details.getByRole('link',{name:'From heat flow to a design decision'}).click();
  await trace.getByRole('heading',{name:'From heat flow to a design decision',exact:true}).waitFor();
+ await trace.locator('p.journey-question bdi[dir=ltr]').getByText('Temperature Difference',{exact:true}).waitFor();
+ assert(!/فرق الحرارة|انتقال الحرارة/.test(await trace.innerText()));
  await mobile.getByRole('link',{name:'From a diagram’s meaning to a CAD object'}).click();
  await trace.getByRole('heading',{name:'From a diagram’s meaning to a CAD object',exact:true}).waitFor();
  await trace.getByRole('link',{name:'CAD Line Object',exact:true}).first().click();

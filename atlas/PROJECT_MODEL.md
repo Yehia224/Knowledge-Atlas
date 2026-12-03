@@ -49,3 +49,6 @@ Computing & Automation is a cross-domain view: AutoCAD, CAD automation and techn
 
 ## Cross-domain connections
 A lesson is not a new world. Store each relationship once, with its direction, context and source, then reference it by ID from a path. A path can traverse backward without changing the underlying claim. Each registered path is linked from its existing record IDs, so Temperature can lead to both measurement and HVAC without a duplicate record. If a path relies on a provisional or example relationship, say so; never hide a missing link behind an unlabeled arrow. Use the vocabulary appropriate to that domain; not every path needs a profession or a software tool.
+
+## Language in teaching views
+Keep scientific and technical terms, headings, graph labels and equations in their original English. Use Egyptian Arabic to explain what they mean or how to use them, not as a substitute label. For example, write **Temperature Difference** and explain what is being compared; don't rename the concept in Arabic. Keep the same English term across explanations, records and diagrams. Historical source quotations and original files are preserved as-is.
