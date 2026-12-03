@@ -1,7 +1,7 @@
 export const origins = {
  W:'World of Work', E:'Energy Forest', N:'Scientific staging', T:'Technology staging',
  PG:'People & Institutions', G:'Geography', R:'Research Atlas',
- C:'Contextual Canvas', P:'Project register', X:'Workspaces', L:'Terminology', S:'Source Library'
+ C:'Contextual Canvas', P:'Project register', X:'Workspaces', L:'Terminology', S:'Source Library', A:'Knowledge Atlas'
 };
 const legacy = new URL('../', import.meta.url);
 const navLayers = new Set(['navigation','project-view']);
@@ -44,6 +44,17 @@ export function buildAtlas({records,relations,manifest,traces=[]}) {
    if(!e.id||!e.predicate||!nodes.has(e.subject)||!nodes.has(e.object)||allEdges.has(e.id))throw Error('Invalid / duplicate relation: '+e.id);
    allEdges.set(e.id,e);adj.get(e.subject).push(e);
    if(e.subject!==e.object)adj.get(e.object).push(e);
+ }
+ const validSource=url=>typeof url==='string'&&/^(https?:|file:)/.test(url);
+ for(const n of nodes.values())if(n.facets){
+  if(!Array.isArray(n.facets))throw Error('Invalid facets: '+n.id);
+  const seen=new Set();
+  for(const facet of n.facets){
+   if(!facet.id||seen.has(facet.id)||!facet.title||!facet.example||!facet.edges?.length||!facet.refs?.length||
+      facet.edges.some(id=>{const e=allEdges.get(id);return !e||isBrowse(e)||(e.subject!==n.id&&e.object!==n.id);})||
+      facet.refs.some(ref=>!Array.isArray(ref)||!ref[0]||!validSource(ref[1])))throw Error('Unsupported record facet: '+n.id+'/'+facet.id);
+   seen.add(facet.id);
+  }
  }
  const topics=Object.fromEntries(Object.entries(portable(manifest.topics)).map(([id,t])=>{
    if(!t.name||!nodes.has(t.focus)||!t.ids.includes(t.focus)||t.ids.some(n=>!nodes.has(n)))throw Error('Invalid topic: '+id);

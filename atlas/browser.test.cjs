@@ -109,6 +109,17 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  await mobile.getByText('720 × 200 pixels',{exact:true}).waitFor();
  const png=await mobile.getByRole('link',{name:'Download generated PNG'}).getAttribute('href');
  assert(png.startsWith('data:image/png;base64,iVBORw0KGgo'));
+ await mobile.getByRole('link',{name:'Open the shared Diagram record'}).click();
+ const record=mobile.getByRole('article',{name:'Record details'});
+ await record.getByText('C:diagram',{exact:true}).waitFor();
+ const meaning=record.getByRole('region',{name:'Meaning & purpose'});
+ await meaning.getByText('Why this connection? Sources').click();
+ await meaning.getByRole('link',{name:'Larkin & Simon · When a diagram helps'}).waitFor();
+ await record.getByRole('region',{name:'Production & responsibility'}).getByRole('link',{name:'Technical Writer',exact:true}).waitFor();
+ await record.getByRole('region',{name:'Representation & delivery'}).getByRole('link',{name:'PDF',exact:true}).click();
+ await record.getByText('A:pdf',{exact:true}).waitFor();
+ await record.locator('.rel').filter({hasText:'Diagram'}).first().click();
+ await record.getByText('C:diagram',{exact:true}).waitFor();
  assert(await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
 
  assert.deepEqual(errs.filter(x=>!x.includes('favicon')&&!/404/.test(x)),[]);

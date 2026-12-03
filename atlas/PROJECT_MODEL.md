@@ -52,3 +52,6 @@ A lesson is not a new world. Store each relationship once, with its direction, c
 
 ## Language in teaching views
 Keep scientific and technical terms, headings, graph labels and equations in their original English. Use Egyptian Arabic to explain what they mean or how to use them, not as a substitute label. For example, write **Temperature Difference** and explain what is being compared; don't rename the concept in Arabic. Keep the same English term across explanations, records and diagrams. Historical source quotations and original files are preserved as-is.
+
+## Continue from the existing record
+When a follow-up asks for meaning, evidence, a role or a file format, add the answer to the same relevant record. Separate the questions into facets only when the distinction matters. Each facet names its sources beside the claim and references existing relationship IDs; it may not invent a hierarchy. If a genuinely distinct concept has no record, add it once and link it bidirectionally through typed edges. A reporting question about diagrams, captions or file formats should not create a second Representation project.

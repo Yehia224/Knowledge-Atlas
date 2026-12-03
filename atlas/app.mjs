@@ -76,8 +76,15 @@ function home(view){
  rtl('اختار عالم كبداية. العوالم مداخل للتصفّح، مش حدود تمنع المعرفة إنها تتشارك بين المجالات.');
  const cards=gardens.map(g=>card({name:g.name,description:g.caption,count:g.count+' records',icon:g.icon},
   g.topic?{view,topic:g.topic,id:model.topics[g.topic].focus}:{view,garden:g.id}));
- return section('Explore a world',intro,section('Follow a connection',null,traceLinks()),div('cards',cards),
-  section('Try an example',null,div('topic-links',nav(journeys.hvac.title,{view:'explore',topic:'hvac',id:model.topics.hvac.focus},'chip',{}),['autocad','temperature','line'].map(id=>topicLink(id,view,view==='graph')))));
+ const record=id=>nav(model.nodes.get(id).label,{view:'explore',id},'chip',{});
+ return section('Explore a world',intro,
+  el('div',{class:'entry-board'},el('h3',{},'Start with a record'),
+   rtl('اختار الحاجة اللي بتسأل عنها. افتح معناها وفين بتتستخدم ومصادرها من نفس السجل.'),
+   div('topic-links',record('C:diagram'),record('C:temperature'),record('C:autocad'),record(model.topics.hvac.focus))),
+  div('cards',cards),section('Follow a connection',null,traceLinks()),
+  section('Guided lessons',null,div('topic-links',
+   ext('How Files Are Made','lessons/computing-files.html'),
+   nav(journeys.hvac.title,{view:'explore',topic:'hvac',id:model.topics.hvac.focus},'chip',{}))));
 }
 function projectsView(){
  return section('Project History',rtl('دي أصول الشغل اللي اتجمع في Knowledge Atlas. افتح أي مشروع قديم عشان تراجع مصادره وإصداراته، مش عشان تبدأ مسار تطوير منفصل.'),div('topic-links',ext('Recovery record','../recovery.html')),
@@ -156,6 +163,20 @@ function relationRow(e,n){
  return a;
 }
 function headingBlock(heading,...nodes){return [el('h3',{},heading),...nodes];}
+function recordFacets(n){
+ if(!n.facets?.length)return null;
+ const boxes=n.facets.map(facet=>{
+  const links=facet.edges.map(id=>{
+   const edge=model.edges.get(id),other=model.nodes.get(linkedId(edge,n.id));
+   const link=nav(other.label,{view:'explore',id:other.id},'chip',{}, {title:predicate(edge)});
+   return el('li',{},link,el('span',{class:'facet-relation'},(edge.subject===n.id?'→ ':'← ')+predicate(edge)));
+  });
+  return el('section',{class:'record-facet','aria-label':facet.title},el('h4',{},facet.title),rtl(facet.example),
+   el('ul',{class:'facet-links'},links),
+   el('details',{class:'details-toggle facet-ref'},el('summary',{},'Why this connection? Sources'),el('ul',{class:'source-links'},facet.refs.map(([label,url])=>el('li',{},ext(label,url))))));
+ });
+ return div('record-facets',el('h3',{},'Understand this record'),div('facet-grid',boxes));
+}
 function details(n,view){
  const b=el('article',{class:'detail','aria-label':'Record details'});
  if(!n){b.append(title('Choose a record'),rtl('اختار نتيجة عشان تشوف المعنى، العلاقات، والحالة والمصدر.'));return b;}
@@ -169,6 +190,7 @@ function details(n,view){
  if(n.summary)b.append(p(n.summary,{dir:'auto'}));
  if(n.scope)b.append(p(n.scope,{dir:'auto',class:'muted'}));
  if(n.example)b.append(p('Example: '+n.example,{dir:'auto'}));
+ const facets=recordFacets(n);if(facets)b.append(facets);
  const associated=traceLinks(n.id);if(associated)b.append(...headingBlock('Knowledge connections',associated));
  const rel=model.adjacent(n.id);
  const relevant=state.topic&&model.topics[state.topic];

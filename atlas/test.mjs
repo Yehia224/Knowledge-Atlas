@@ -11,6 +11,12 @@ const records=all('records'),relations=all('relations');
 const traces=json('atlas/knowledge/'+manifest.traces);
 const model=buildAtlas({records,relations,manifest,traces});
 assert.equal(model.paths.size,3);
+const diagram=model.nodes.get('C:diagram');
+assert.deepEqual(diagram.facets.map(s=>s.id),['meaning','production','representation','recovery']);
+for(const id of ['A:caption','A:svg','A:png','A:pdf'])
+ assert(model.adjacent(id).some(e=>e.subject==='C:diagram'||e.object==='C:diagram'));
+assert.equal(model.search({query:'Diagram'})[0].id,'C:diagram');
+assert.throws(()=>buildAtlas({records:records.map(n=>n.id==='C:diagram'?{...n,facets:[{...n.facets[0],edges:['C:edge-34']}]}:n),relations,manifest,traces}),/Unsupported record facet/);
 assert.deepEqual(model.pathsByRecord.get('C:temperature'),['heat-to-design','temperature-reading']);
 assert.equal(model.paths.get('meaning-to-cad').steps.at(-2).forward,false);
 assert.throws(()=>buildAtlas({records,relations,manifest,traces:[{...traces[0],steps:[{...traces[0].steps[0],from:'C:diagram'}]}]}),/Broken or unsupported connection/);
