@@ -1,7 +1,7 @@
 import {loadAtlas,gardens,origins,safe,predicate,isBrowse,label} from './model.mjs';
 import {journeys} from './journeys.mjs';
 const $=q=>document.querySelector(q);
-const keys=['view','q','origin','type','garden','topic','project','parent','id','page','ring'];
+const keys=['view','q','origin','type','garden','topic','project','parent','id','page','ring','trace'];
 const read=()=>Object.fromEntries(new URLSearchParams(location.search));
 let state=read(), model;
 const out=$('#result'), query=$('#query');
@@ -50,12 +50,31 @@ function card({name,description,count,icon},patch,base={}){
  a.replaceChildren(div('tile-visual',visual(icon)),div('card-body',el('h3',{},name),p(description),count?el('span',{class:'count'},count):null));return a;
 }
 function topicLink(t,view='explore',focus=false){return nav(model.topics[t].name,{view,topic:t,id:focus?model.topics[t].focus:null},'chip',{});}
+function traceLinks(record){
+ const paths=record?(model.pathsByRecord.get(record)??[]).map(id=>model.paths.get(id)):[...model.paths.values()];
+ return paths.length?div('topic-links',paths.map(t=>nav(t.title,{view:'paths',trace:t.id},'chip',{}))):null;
+}
+function tracesView(){
+ const t=model.paths.get(state.trace);
+ const heading=section('Knowledge Connections',rtl('اتتبّع العلاقة نفسها: من ظاهرة لحساب، من قراءة لدليل، أو من معنى لأداة.'),traceLinks());
+ if(!t)return heading;
+ const link=id=>nav(model.nodes.get(id).label,{view:'explore',id},'chip',{});
+ const steps=t.steps.map(s=>{
+  const e=s.relation;
+  return el('li',{class:'trace-step'},
+    div('trace-flow',link(s.from),el('span',{class:'trace-predicate'},s.forward?'→ '+predicate(e)+' →':'← '+predicate(e)+' ←'),link(s.to)),
+    rtl(s.note),div('trace-source',el('span',{class:'badge warn'},label(e.status??e.layer)),ext('Source ↗',s.source)));
+ });
+ return div('traces-shell',heading,el('article',{class:'journey','aria-label':'Knowledge connection path'},
+   el('h3',{},t.title),el('p',{class:'journey-question',dir:'rtl',lang:'ar'},t.question),rtl(t.intro),el('ol',{class:'trace-steps'},steps),
+   el('p',{class:'journey-limit',dir:'rtl',lang:'ar'},t.limit)));
+}
 function home(view){
  const intro=view==='graph'?rtl('اختار موضوع واتنقّل من Node للتانية. تقدر كمان تبحث بالاسم وتفتح أي نتيجة على الـ Canvas.'):
  rtl('اختار عالم كبداية. العوالم مداخل للتصفّح، مش حدود تمنع المعرفة إنها تتشارك بين المجالات.');
  const cards=gardens.map(g=>card({name:g.name,description:g.caption,count:g.count+' records',icon:g.icon},
   g.topic?{view,topic:g.topic,id:model.topics[g.topic].focus}:{view,garden:g.id}));
- return section('Explore a world',intro,div('cards',cards),
+ return section('Explore a world',intro,section('Follow a connection',null,traceLinks()),div('cards',cards),
   section('Try an example',null,div('topic-links',nav(journeys.hvac.title,{view:'explore',topic:'hvac',id:model.topics.hvac.focus},'chip',{}),['autocad','temperature','line'].map(id=>topicLink(id,view,view==='graph')))));
 }
 function projectsView(){
@@ -130,7 +149,7 @@ function relationRow(e,n){
  const other=model.nodes.get(linkedId(e,n.id));
  const direction=e.subject===n.id?'→':'←';
  const a=nav('',{id:other.id,ring:null},'rel');
- a.append(div('',el('strong',{},other.label),el('small',{},direction+' '+predicate(e)+' · '+displayType(other.type)),e.layer==='review'?el('small',{},e.status):null),el('span',{class:'meta'},other.collection));
+ a.append(div('',el('strong',{},other.label),el('small',{},direction+' '+predicate(e)+' · '+displayType(other.type)),['review','applied-evidence'].includes(e.layer)?el('small',{},e.status):null),el('span',{class:'meta'},other.collection));
  return a;
 }
 function headingBlock(heading,...nodes){return [el('h3',{},heading),...nodes];}
@@ -147,6 +166,7 @@ function details(n,view){
  if(n.summary)b.append(p(n.summary,{dir:'auto'}));
  if(n.scope)b.append(p(n.scope,{dir:'auto',class:'muted'}));
  if(n.example)b.append(p('Example: '+n.example,{dir:'auto'}));
+ const associated=traceLinks(n.id);if(associated)b.append(...headingBlock('Knowledge connections',associated));
  const rel=model.adjacent(n.id);
  const relevant=state.topic&&model.topics[state.topic];
  const child=rel.filter(e=>isBrowse(e)&&e.subject===n.id);
@@ -239,11 +259,11 @@ function graph(n){
 function option(value,text){return el('option',{value},text);}
 function render(){
  if(!model)return;
- const view=['graph','projects'].includes(state.view)?state.view:'explore';
+ const view=['graph','projects','paths'].includes(state.view)?state.view:'explore';
  for(const a of document.querySelectorAll('[data-view]')){
    a.setAttribute('data-route','1');
    const v=a.dataset.view;
-   a.href=path(v==='projects'?{view:v}:{view:v,page:null,ring:null},v==='projects'?{}:state);
+   a.href=path(['projects','paths'].includes(v)?{view:v}:{view:v,page:null,ring:null,trace:null},['projects','paths'].includes(v)?{}:state);
    if(v===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
  }
  const scope=state.garden||state.topic||state.project||state.parent||state.q||state.origin||state.type;
@@ -258,8 +278,9 @@ function render(){
  typeSelect.replaceChildren(option('','All types'),...[...types].sort().map(t=>option(t,displayType(t))));typeSelect.value=wanted;
  trail();
  const n=model.nodes.get(state.id);
- document.title=(n?.label??(view==='graph'?'Canvas':view==='projects'?'Project History':'Explore'))+' · Knowledge Atlas';
+ document.title=(n?.label??(view==='graph'?'Canvas':view==='projects'?'Project History':view==='paths'?'Knowledge Connections':'Explore'))+' · Knowledge Atlas';
  if(view==='projects'){out.replaceChildren(projectsView());return;}
+ if(view==='paths'){out.replaceChildren(tracesView());return;}
  if(!scope&&!state.id){out.replaceChildren(home(view));return;}
  const rows=model.search({...state,query:state.q});
  const header=topicHeading();
@@ -276,7 +297,7 @@ document.addEventListener('click',e=>{
  e.preventDefault();history.pushState(null,'',a.href);state=read();render();
 });
 window.addEventListener('popstate',()=>{state=read();render();});
-$('#finder').addEventListener('submit',e=>{e.preventDefault();go({view:state.view==='projects'?'explore':state.view??'explore',q:query.value.trim(),id:null,page:null,ring:null});});
+$('#finder').addEventListener('submit',e=>{e.preventDefault();go({view:['projects','paths'].includes(state.view)?'explore':state.view??'explore',q:query.value.trim(),id:null,page:null,ring:null,trace:null});});
 $('#origin').addEventListener('change',e=>go({origin:e.target.value,type:null,page:null,id:null}));
 $('#kind').addEventListener('change',e=>go({type:e.target.value,page:null,id:null}));
 $('#reset').addEventListener('click',()=>go({view:state.view==='graph'?'graph':'explore'},{}));

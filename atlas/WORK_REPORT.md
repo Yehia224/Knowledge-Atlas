@@ -32,3 +32,8 @@ Run `node atlas/test.mjs` for ID preservation, relationship integrity, search an
 ## Structural consolidation
 - The active Atlas reads the normalized public records and relations in `atlas/knowledge/`; runtime no longer depends on seven historical files or pages. The initializer refuses to overwrite an existing store. The original material and its status are unchanged.
 - The products previously labelled as projects act as historical references. Current work shares [one backlog](BACKLOG.md) and one dataset; private originals are not migrated.
+
+## Cross-domain connections
+- Added three traversable paths covering Heat to Design, Temperature Measurement, and Diagram to CAD, with trace data in the existing knowledge store. Nine scoped links reuse existing IDs; historic links and approval unchanged.
+- The same Temperature record connects measurement to thermal design. Diagram representation and CAD objects remain distinct. Unresolved situations are stated, not filled with generic links or made into mandatory stages.
+- Tests cover direction, sources, continuity, mobile navigation, and movement between domains through a shared record.

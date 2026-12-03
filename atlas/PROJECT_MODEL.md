@@ -46,3 +46,6 @@ Computing & Automation is a cross-domain view: AutoCAD, CAD automation and techn
 4. **Maintain the data:** edit the shared store and use the single Atlas backlog. The historical import is an auditable seed, not a sync that overwrites ongoing work.
 
 **Done means:** the user can understand both pilot answers without visiting any project, then open source records when needed and tell the difference between supported, provisional and missing content. Record counts and a common look are not acceptance criteria.
+
+## Cross-domain connections
+A lesson is not a new world. Store each relationship once, with its direction, context and source, then reference it by ID from a path. A path can traverse backward without changing the underlying claim. Each registered path is linked from its existing record IDs, so Temperature can lead to both measurement and HVAC without a duplicate record. If a path relies on a provisional or example relationship, say so; never hide a missing link behind an unlabeled arrow. Use the vocabulary appropriate to that domain; not every path needs a profession or a software tool.

@@ -30,7 +30,7 @@ export const gardens = [
  {id:'computing', name:'Computing & Automation', caption:'Software, information & tooling', icon:'computing', topic:'computing'},
  {id:'research', name:'Research & Methods', caption:'Evidence, protocols & terminology', icon:'research', groups:['R','L','S']}
 ];
-export function buildAtlas({records,relations,manifest}) {
+export function buildAtlas({records,relations,manifest,traces=[]}) {
  if(manifest.kind!=='knowledge-atlas'||manifest.version!==1)throw Error('Unsupported knowledge store');
  const nodes=new Map(), allEdges=new Map(), adj=new Map();
  const portable=value=>JSON.parse(JSON.stringify(value),(_k,v)=>typeof v==='string'&&v.startsWith('@atlas/')?new URL(v.slice(7),legacy).href:v);
@@ -54,11 +54,28 @@ export function buildAtlas({records,relations,manifest}) {
    else if(garden.project)garden.count=[...nodes.values()].filter(n=>n.projectId===garden.project).length;
    else garden.count=[...nodes.values()].filter(n=>garden.groups.includes(n.collection)).length;
  }
+ const paths=new Map(), pathsByRecord=new Map();
+ for(const path of portable(traces)){
+   if(!path.id||paths.has(path.id)||!path.title||!path.question||!path.intro||!path.limit||!path.steps?.length)
+    throw Error('Invalid connection path: '+path.id);
+   let prior;
+   const members=new Set();
+   const steps=path.steps.map(s=>{
+     const e=allEdges.get(s.edge);
+     if(!e||isBrowse(e)||!s.from||(s.from!==e.subject&&s.from!==e.object)||!(/^(https?:|file:)/.test(s.source??e.source??''))||!(s.note??e.note)||prior&&prior!==s.from)
+      throw Error('Broken or unsupported connection: '+path.id+' / '+s.edge);
+     const to=e.subject===s.from?e.object:e.subject;
+     prior=to;members.add(s.from);members.add(to);
+     return {...s,to,relation:e,source:s.source??e.source,note:s.note??e.note,forward:s.from===e.subject};
+   });
+   paths.set(path.id,{...path,steps});
+   for(const member of members){const list=pathsByRecord.get(member)??[];list.push(path.id);pathsByRecord.set(member,list);}
+ }
  const searchIndex=[...nodes.values()].map(n=>({
    n,title:normalize(n.label),alias:(n.aliases??[]).map(normalize),id:normalize(n.id),
    meta:normalize([n.type,origins[n.collection],n.domain,n.definition,n.summary].filter(Boolean).join(' '))
  }));
- return {nodes,edges:allEdges,adj,topics,projects:[...nodes.values()].filter(n=>n.collection==='P').map(n=>({id:n.projectId,name:n.label,desc:n.summary,state:n.status})),
+ return {nodes,edges:allEdges,adj,topics,paths,pathsByRecord,projects:[...nodes.values()].filter(n=>n.collection==='P').map(n=>({id:n.projectId,name:n.label,desc:n.summary,state:n.status})),
    projectGroups,archiveCounts:manifest.archiveCounts,
    search({query='',origin='',type='',topic='',project='',garden='',parent=''}={}) {
      const q=normalize(query), words=q.split(' ').filter(Boolean);
@@ -92,6 +109,7 @@ export async function loadAtlas(){
   if(!Array.isArray(names)||!names.length||names.some(n=>!new RegExp('^'+kind+'-[0-9]+\\.jsonl$').test(n))||new Set(names).size!==names.length)throw Error('Invalid '+kind+' manifest');
   return (await Promise.all(names.map(async n=>parseJSONL(await fetchText(n))))).flat();
  };
- const [records,relations]=await Promise.all([load('records'),load('relations')]);
- return buildAtlas({records,relations,manifest});
+ if(manifest.traces!=='traces.json')throw Error('Invalid connection-path manifest');
+ const [records,relations,traces]=await Promise.all([load('records'),load('relations'),fetchText(manifest.traces).then(JSON.parse)]);
+ return buildAtlas({records,relations,manifest,traces});
 }

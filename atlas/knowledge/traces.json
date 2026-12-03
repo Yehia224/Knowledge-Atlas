@@ -1,0 +1,83 @@
+[
+  {
+    "id": "heat-to-design",
+    "title": "From heat flow to a design decision",
+    "question": "فرق الـ Temperature فين بيدخل في شغل تصميم HVAC؟",
+    "intro": "ابدأ باللي بيحصل في الحائط، ووصل للحساب وقرار اختيار النظام من غير ما تتعامل مع الحمل كأنه مقاس جهاز جاهز.",
+    "limit": "السلسلة بتشرح مسار قرار. مش حالة رقمية مكتملة، ومفيش قيمة تصميم أو سعة جهاز مستنتجة منها.",
+    "steps": [
+      {
+        "edge": "A:temperature-comparison",
+        "from": "C:temperature"
+      },
+      {
+        "edge": "A:thermal-driving-force",
+        "from": "E:n_nature_thermal_01"
+      },
+      {
+        "edge": "A:heat-load-input",
+        "from": "E:n_nature_thermal_02"
+      },
+      {
+        "edge": "A:load-design-decision",
+        "from": "W:cooling_loads"
+      },
+      {
+        "edge": "A:role-to-selection",
+        "from": "W:system_selection"
+      }
+    ]
+  },
+  {
+    "id": "temperature-reading",
+    "title": "From a sensor to a defensible reading",
+    "question": "إزاي أفرّق بين الـ Temperature وبين الرقم اللي ظهر من الـ Sensor؟",
+    "intro": "تقدر تبدأ من نفس Temperature اللي ظهر في التصميم، لكن هنا السؤال عن التحقق من القراءة، مش حساب الحمل.",
+    "limit": "ده مسار لفهم القراءة. اختيار الأداة والمعايرة وحدود القبول بيرجعوا لحالة القياس نفسها.",
+    "steps": [
+      {
+        "edge": "A:temperature-measurement",
+        "from": "T:n_t23_t_7_02"
+      },
+      {
+        "edge": "A:temperature-interpretation",
+        "from": "C:temperature"
+      },
+      {
+        "edge": "A:measurement-error-check",
+        "from": "X:forest:G6.1"
+      }
+    ]
+  },
+  {
+    "id": "meaning-to-cad",
+    "title": "From a diagram’s meaning to a CAD object",
+    "question": "لما أعمل Line في Diagram، إيه الفرق بين المعنى اللي اخترته والأمر اللي رسمه؟",
+    "intro": "ابدأ من اللي عايز توصّله للقارئ. وجود خط مرسوم مش معناه إن البرنامج اختار وظيفته في الشرح.",
+    "limit": "AutoCAD مثال هنا مش شرط. تقدر تعمل Diagram بأداة تانية ونفس قرار التواصل يفضل موجود.",
+    "steps": [
+      {
+        "edge": "C:edge-75",
+        "from": "C:diagram",
+        "note": "خط في Diagram ممكن يربط عناصر. القارئ محتاج يفهم الرابط معناه إيه.",
+        "source": "@atlas/lessons/visual-examples.html#diagram"
+      },
+      {
+        "edge": "A:visual-cad-distinction",
+        "from": "C:visual-line"
+      },
+      {
+        "edge": "C:edge-35",
+        "from": "C:cad-line",
+        "note": "لو استخدمت AutoCAD، أمر LINE ممكن ينشئ الـ Object. إحنا هنا بنتتبع الأداة عكس اتجاه العلاقة المكتوب.",
+        "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-MAC-Core/files/GUID-9421191D-F461-41BE-AC14-5D4FFB07178D.htm"
+      },
+      {
+        "edge": "C:edge-34",
+        "from": "C:line-command",
+        "note": "AutoCAD بيوفّر الأمر. هو بينفّذ الرسم، لكن قرار استخدام الخط لشرح علاقة مش وظيفة الأمر.",
+        "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-MAC-Core/files/GUID-9421191D-F461-41BE-AC14-5D4FFB07178D.htm"
+      }
+    ]
+  }
+]

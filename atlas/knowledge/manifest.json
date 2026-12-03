@@ -23,7 +23,8 @@
       "relations-02.jsonl",
       "relations-03.jsonl",
       "relations-04.jsonl",
-      "relations-05.jsonl"
+      "relations-05.jsonl",
+      "relations-06.jsonl"
     ]
   },
   "topics": {
@@ -604,5 +605,6 @@
   "archiveCounts": {
     "nodes": 913,
     "edges": 1165
-  }
+  },
+  "traces": "traces.json"
 }
