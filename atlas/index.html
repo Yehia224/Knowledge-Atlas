@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Explore related knowledge from a shared Atlas: search, map, projects and original sources.">
+<title>Knowledge Atlas · Explore</title>
+<link rel="stylesheet" href="atlas.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="bar-inner">
+  <a class="brand" href="./"><span class="mark" aria-hidden="true">✳</span> Knowledge Atlas</a>
+  <nav aria-label="Atlas views">
+    <a data-view="explore" href="?view=explore">Explore</a>
+    <a data-view="graph" href="?view=graph">Canvas</a>
+    <a data-view="projects" href="?view=projects">Projects</a>
+  </nav>
+  <a class="archive" href="../recovery.html">Archive</a>
+</div></header>
+<main id="main">
+ <section class="hero" id="hero">
+  <div><p class="eyebrow">THE SHARED ATLAS</p><h1>See how things<br>connect.</h1></div>
+  <div class="intro" dir="rtl" lang="ar">ابدأ بعالم أو ابحث عن حاجة بتهمّك. افتح أي Node وشوف علاقاتها ومصادرها من غير ما تفقد مكانك.</div>
+ </section>
+ <form class="finder" id="finder" role="search">
+  <label for="query">Search the Atlas</label>
+  <div class="search-line"><input type="search" name="q" id="query" placeholder="HVAC, AutoCAD…" autocomplete="off"><button type="submit">Search</button></div>
+  <details id="scopes" hidden><summary>Filters</summary><div class="scopes">
+    <label>Collection<select id="origin"><option value="">All collections</option></select></label>
+    <label>Record type<select id="kind"><option value="">All types</option></select></label>
+    <button class="subtle" id="reset" type="button">Clear filters</button>
+  </div></details>
+ </form>
+ <div class="trail" id="trail" aria-label="Current scope"></div>
+ <div id="result" aria-live="polite"><p class="loading">Opening the Atlas…</p></div>
+ <noscript><p>JavaScript is required for the shared views. <a href="../projects.html">Open the historical project catalogue</a>.</p></noscript>
+</main>
+<footer><span>Knowledge Atlas</span><div><a href="../articles/mep.html">MEP overview</a><a href="../lessons/information-data.html">Lessons</a><a href="../sources/">Sources</a><a href="../terminology/">Terminology</a></div></footer>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>
