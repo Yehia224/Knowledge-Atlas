@@ -1,4 +1,5 @@
 import {loadAtlas,gardens,origins,safe,predicate,isBrowse,label} from './model.mjs';
+import {journeys} from './journeys.mjs';
 const $=q=>document.querySelector(q);
 const keys=['view','q','origin','type','garden','topic','project','parent','id','page','ring'];
 const read=()=>Object.fromEntries(new URLSearchParams(location.search));
@@ -63,6 +64,16 @@ function projectsView(){
    icon:p.id==='design'?'design':p.id==='forest'||p.id==='hvac'?'mep':p.id==='energy'?'science':'research'},
    {view:'explore',project:p.id,id:'P:'+p.id}))));
 }
+function journeyPanel(key){
+ const j=journeys[key];
+ if(!j||state.q||state.origin||state.type||state.view==='graph'||(state.id&&state.id!==model.topics[key]?.focus))return null;
+ const list=el('ol',{class:'journey-steps'},j.steps.map((s,i)=>el('li',{class:'journey-step'},
+   el('span',{class:'badge'},(i+1)+' · '+s.world),el('h4',{dir:'rtl',lang:'ar'},s.question),rtl(s.explanation),
+   div('topic-links',s.links.map(([text,id,topic])=>nav(text,{view:'explore',topic,id},'chip',{}))),
+   div('journey-source',ext('Source · '+s.source[0],s.source[1])))));
+ return el('section',{class:'journey','aria-label':'Guided HVAC example'},el('h3',{},j.title),rtl(j.intro),
+   list,rtl(j.outcome));
+}
 function topicHeading(){
  const t=model.topics[state.topic];
  if(!t)return null;
@@ -74,6 +85,8 @@ function topicHeading(){
    const current=new URL(a.href).searchParams.get('topic');a.href=path({view:state.view??'explore',topic:current,id:model.topics[current].focus},{});a.setAttribute('aria-current',String(current===state.topic));
   }
  }
+ const guide=journeyPanel(state.topic);if(guide)b.append(guide);
+ if(state.topic==='hvac'&&state.id&&state.id!==t.focus)b.append(nav('Back to the HVAC example',{id:t.focus,q:null,origin:null,type:null,page:null,ring:null}));
  if(t.source) b.append(ext(state.topic==='hvac'?'Original HVAC working record and evidence':'Original perspective',t.source));
  if(t.gaps?.length){
    const notes=t.gaps.map(row=>el('li',{},el('strong',{},row[0]+' · '+row[1]),p(row[3],{dir:'auto'}),div('tags',el('span',{class:'badge warn'},row[2]),model.nodes.has(row[4])?nav('Affected record',{id:row[4],ring:null}):null)));

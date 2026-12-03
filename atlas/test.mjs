@@ -1,12 +1,15 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {buildAtlas,normalize,isBrowse} from './model.mjs';
+import {verifyJourneys} from './journeys.mjs';
 const get = path => readFileSync(new URL('../'+path,import.meta.url),'utf8');
 const json = path => JSON.parse(get(path));
 const embedded = path => JSON.parse(get(path).match(/<script [^>]*type=["']application\/json["'][^>]*>([\s\S]*?)<\/script>/)[1]);
 const historic=embedded('explore.html');
 const model=buildAtlas({historic,context:json('canvas/shared-data.json'),hvac:embedded('topics/hvac.html'),
  workspaces:embedded('workspaces.html'),projects:json('projects.json'),terms:json('terminology/terms.json'),sources:json('sources/library.json')});
+verifyJourneys(model);
+assert.throws(()=>verifyJourneys(model,{hvac:{title:'test',intro:'test',outcome:'test',steps:[{world:'x',question:'x',explanation:'x',source:['x','../x'],links:[['Missing','INVALID','hvac']]}]}}),/Unknown record/);
 assert.equal(normalize('تَكييف'),'تكييف');
 for(const n of historic.nodes){const now=model.nodes.get(n.id);assert.equal(now.label,n.label);assert.equal(now.status,n.status);assert.equal(now.approval,n.approval);}
 for(const e of historic.edges)assert.deepEqual(model.edges.get(e.id),e);

@@ -47,7 +47,16 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  mobile.on('pageerror',e=>errs.push(e.message));
  await mobile.goto(root+'/atlas/');
  await mobile.getByRole('link',{name:/MEP & HVAC/}).click();
- await mobile.locator('.topichead').getByRole('heading',{name:'HVAC'}).waitFor();
+ await mobile.locator('.topichead').getByRole('heading',{name:'HVAC',exact:true}).waitFor();
+ const journey=mobile.getByRole('region',{name:'Guided HVAC example'});
+ await journey.getByRole('heading',{name:'From a hot room to an HVAC design'}).waitFor();
+ assert.equal(await journey.locator('.journey-step').count(),4);
+ await journey.getByRole('link',{name:'Cooling Load Calculation',exact:true}).click();
+ await mobile.locator('.detail').getByText('E:n_work_deliverables_02',{exact:true}).waitFor();
+ await mobile.getByRole('link',{name:'Back to the HVAC example'}).click();
+ await journey.getByRole('link',{name:'AutoCAD · Consultant',exact:true}).click();
+ await mobile.locator('.detail').getByText('C:autocad',{exact:true}).waitFor();
+ assert.match(mobile.url(),/topic=consultant/);
  await mobile.locator('.hit').first().waitFor();
  assert(await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
 
