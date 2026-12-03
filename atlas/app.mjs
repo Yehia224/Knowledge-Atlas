@@ -109,6 +109,7 @@ function topicHeading(){
    const current=new URL(a.href).searchParams.get('topic');a.href=path({view:state.view??'explore',topic:current,id:model.topics[current].focus},{});a.setAttribute('aria-current',String(current===state.topic));
   }
  }
+ if(state.topic==='computing')b.append(div('topic-links',ext('Start here: How Files Are Made','lessons/computing-files.html')));
  const guide=journeyPanel(state.topic);if(guide)b.append(guide);
  if(state.topic==='hvac'&&state.id&&state.id!==t.focus)b.append(nav('Back to the HVAC answer',{id:t.focus,q:null,origin:null,type:null,page:null,ring:null}));
  if(t.source) b.append(ext(state.topic==='hvac'?'Original HVAC working record and evidence':'Original perspective',t.source));

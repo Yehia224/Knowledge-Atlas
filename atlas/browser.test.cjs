@@ -97,6 +97,19 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
 
  await page.goto(root+'/atlas/?view=graph&topic=autocad&id=C%3Aautocad');
  await page.locator('svg.graph').waitFor();
+ await mobile.goto(root+'/atlas/?topic=computing');
+ const starter=mobile.getByRole('link',{name:'Start here: How Files Are Made'});
+ await starter.waitFor();
+ assert(new URL(await starter.getAttribute('href')).pathname.endsWith('/lessons/computing-files.html'));
+ await mobile.goto(await starter.getAttribute('href'));
+ await mobile.getByRole('heading',{name:'How Files Are Made',exact:true}).waitFor();
+ await mobile.getByLabel('Type a term to inspect its UTF-8 bytes').fill('Aé');
+ assert.equal(await mobile.locator('#bytes').innerText(),'41 C3 A9');
+ await mobile.getByLabel('Raster width').selectOption('720');
+ await mobile.getByText('720 × 200 pixels',{exact:true}).waitFor();
+ const png=await mobile.getByRole('link',{name:'Download generated PNG'}).getAttribute('href');
+ assert(png.startsWith('data:image/png;base64,iVBORw0KGgo'));
+ assert(await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
 
  assert.deepEqual(errs.filter(x=>!x.includes('favicon')&&!/404/.test(x)),[]);
  console.log('Browser PASS: homepage search, crosswalk, shared ID, keyboard graph traversal and dragging, AutoCAD lenses, hierarchical search, project filters, mobile width.');

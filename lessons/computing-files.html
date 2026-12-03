@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Files Are Made · Knowledge Atlas</title>
+<link rel="stylesheet" href="../atlas/atlas.css">
+<style>
+.study{max-width:1050px}.study h1{font:700 clamp(2.35rem,7vw,4.25rem)/1.04 Georgia,serif;margin:.3em 0}.study h2{margin:.9rem 0 .5rem;padding:.5rem .7rem;background:var(--soft);font-size:clamp(1.25rem,4vw,1.65rem);border-radius:6px}.study h3{font-size:1.05rem;margin:0 0 .4rem}.study header{margin-block:1.7rem}.study section{margin-block:1.7rem}.ar{text-align:right;font-size:1.025rem;line-height:1.85;margin:.45rem 0}.study bdi{white-space:normal}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:.7rem}.box{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:.85rem}.flow{display:flex;align-items:center;gap:.35rem;flex-wrap:wrap}.flow span{border:1px solid var(--line);background:var(--panel);padding:.4rem .7rem;border-radius:5px;font-weight:700}.case-label{font-weight:760;color:var(--forest);font-size:.8rem}.sentence{font-size:1.17rem;margin:.35rem 0}.marks mark{color:var(--ink);background:#eee8cc}.marks mark:nth-of-type(2){background:#dcebdd}.marks mark:nth-of-type(3){background:#e0eafa}.study pre{font-size:.85rem;color:var(--ink);background:#eff1ed;padding:.7rem;border-radius:6px;overflow:auto;white-space:pre-wrap}.labcanvas,.diagram{width:min(100%,360px);height:auto;display:block;border:1px solid var(--line);margin:.45rem auto;background:#fbfcfa}.labcanvas{image-rendering:pixelated}.labmeta{color:var(--muted);font-size:.86rem}.study label{display:block;margin:.5rem 0;font-weight:650}.study input,.study select{padding:.4rem;max-width:100%;min-height:42px}.compact{padding-inline-start:1.3rem}.compact li{margin:.37rem 0}.availability{border-left:3px solid #8eab9a}.study nav{display:flex;gap:.4rem;flex-wrap:wrap}.refs a{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<header class="bar"><div class="bar-inner"><a class="brand" href="../atlas/"><span class="mark" aria-hidden="true">✳</span> Knowledge Atlas</a><a class="archive" href="../atlas/?topic=computing">Computing &amp; Automation</a></div></header>
+<main class="study">
+<header><p class="eyebrow">COMPUTING · INFORMATION REPRESENTATION · 01</p><h1>How Files Are Made</h1>
+<p class="ar" lang="ar" dir="rtl">تخيل صفحة فيها جملة و<span lang="en" dir="ltr">Diagram</span>. قبل ما تسأل نحفظها <bdi>PDF</bdi> ولا <bdi>DOCX</bdi>، اسأل تلات حاجات: الجملة بتقول إيه؟ الصورة بتوضح إيه؟ والبرنامج هيخزّن كل ده إزاي؟</p>
+<nav aria-label="Lesson sections"><a class="chip" href="#text">Text &amp; Sentences</a><a class="chip" href="#images">Images &amp; Production</a><a class="chip" href="#files">Files &amp; Formats</a></nav></header>
+<div class="flow" aria-label="From meaning to a file"><span>Idea</span> → <span>Text + Visual</span> → <span>Layout</span> → <span>File Format</span> → <span>Bytes</span></div>
+
+<section id="text"><h2>01 / Text: from term to sentence</h2>
+<div class="tiles"><div class="box"><h3>Term &amp; Definition</h3><p class="sentence"><strong>Rotor</strong>: the rotating part of a machine.</p><p class="ar" lang="ar" dir="rtl"><bdi>Rotor</bdi> هو اسم الحاجة، والـ <bdi>Definition</bdi> بتقول المقصود بيها. الاسم مش جملة بتشرح اللي حصل.</p></div>
+<div class="box"><h3>Sentence Structure</h3><p class="sentence marks"><mark>The controller</mark> <mark>sends</mark> <mark>a pulse</mark>.</p><p class="labmeta">Subject · Verb · Object</p><p class="ar" lang="ar" dir="rtl">هنا عرّفنا مين عمل إيه. مش كل <bdi>Sentence</bdi> فيها <bdi>Object</bdi>، لكن المثال ده فيه التلاتة.</p></div></div>
+<div class="box"><h3>From a vague statement to a sequence</h3><p class="sentence">The system responds to an input.</p><p class="sentence">The controller sends a pulse. The driver energises a winding. The rotor advances one step in this example.</p><p class="ar" lang="ar" dir="rtl">مش مجرد كلمات أصعب. فصلنا الـ <bdi>Sequence</bdi> عشان نعرف مين بيعمل إيه، وبأي ترتيب. بعد كده نقدر نجمع الجمل في <bdi>Paragraph</bdi>، أو نستخدم <bdi>Caption</bdi> يربط الكلام بتفصيلة مرئية.</p></div>
+<div class="box"><h3>Characters to bytes</h3><label for="value">Type a term to inspect its UTF-8 bytes</label><input id="value" type="text" value="Rotor" maxlength="80"><pre id="bytes" aria-live="polite"></pre>
+<p class="ar" lang="ar" dir="rtl">الـ <bdi>Encoding</bdi> هو القاعدة اللي بتحوّل الـ <bdi>Characters</bdi> لـ <bdi>Bytes</bdi>. الـ <bdi>Font</bdi> حاجة تانية: بيحدد شكل الـ <bdi>Glyphs</bdi> اللي بتشوفها.</p></div>
+</section>
+
+<section id="images"><h2>02 / Images: purpose, production, representation</h2>
+<div class="tiles">
+<div class="box"><h3>Purpose</h3><p class="ar" lang="ar" dir="rtl"><bdi>Photograph</bdi> بتورّيك شكل حاجة كانت قدام الكاميرا. <bdi>Diagram</bdi> بيختار إيه يتعرض عشان يوضح علاقة أو ترتيب. <bdi>Chart</bdi> بيمثّل <bdi>Data</bdi>.</p></div>
+<div class="box"><h3>Production Method</h3><p class="ar" lang="ar" dir="rtl">ممكن تنتج <bdi>Visual</bdi> بـ <bdi>Camera</bdi> أو <bdi>Scan</bdi> أو ترسمه في <bdi>Vector Editor</bdi> أو تكتبه بـ <bdi>Code</bdi> أو تنتجه بـ <bdi>3D Render</bdi> أو <bdi>Image Generation</bdi>. الـ <bdi>Generated Image</bdi> مش دليل إن الشيء الظاهر فيها اتصوّر فعلاً.</p></div>
+<div class="box"><h3>Representation + File Format</h3><p class="ar" lang="ar" dir="rtl"><bdi>Raster</bdi> بيخزّن شبكة <bdi>Pixels</bdi> زي <bdi>PNG</bdi> أو <bdi>JPEG</bdi>. <bdi>Vector</bdi> بيوصف أشكال ومسارات. <bdi>SVG</bdi> يقدر يخزّن وصف <bdi>Vector</bdi> وممكن كمان يضم <bdi>Raster Image</bdi>.</p></div>
+</div>
+<div class="box"><span class="case-label">WORKED SPECIMEN · ORIGINAL CODE DRAWING</span><h3>Same diagram, two representations</h3>
+<p class="ar" lang="ar" dir="rtl">السهمين هنا بيوضحوا ترتيب الخطوات بس. غيّر الـ <bdi>Raster Resolution</bdi> وشوف إيه اللي بيتغير في الـ <bdi>PNG</bdi>، مع إن نفس الـ <bdi>SVG Source</bdi> لسه ثابت.</p>
+<div class="tiles"><div><strong>SVG · Shape commands</strong>
+<svg id="diagram-source" class="diagram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 100" width="360" height="100" role="img" aria-label="Controller to driver to winding: illustrative sequence">
+<title>Controller to driver to winding</title><rect width="360" height="100" fill="#fbfcfa"/>
+<g fill="#e1efe4" stroke="#205943" stroke-width="2"><rect x="8" y="30" width="93" height="40" rx="5"/><rect x="133" y="30" width="93" height="40" rx="5"/><rect x="258" y="30" width="93" height="40" rx="5"/></g>
+<path d="M103 50H128m-6-6 6 6-6 6m106-6h25m-6-6 6 6-6 6" fill="none" stroke="#205943" stroke-width="2.4"/>
+<g fill="#162b22" font-family="sans-serif" font-size="13" text-anchor="middle"><text x="54" y="54">Controller</text><text x="179" y="54">Driver</text><text x="304" y="54">Winding</text></g>
+</svg><details><summary>Inspect SVG source</summary><pre id="markup"></pre></details></div>
+<div><strong>PNG · Pixel grid</strong><canvas id="raster" class="labcanvas" width="108" height="30" role="img" aria-label="Rasterised version of the same diagram"></canvas>
+<label for="resolution">Raster width <select id="resolution"><option value="108">108 px</option><option value="360">360 px</option><option value="720">720 px</option></select></label>
+<p id="raster-status" class="labmeta" role="status"></p><a id="png" class="chip" download="sequence.png" hidden>Download generated PNG</a></div></div></div>
+<p class="ar" lang="ar" dir="rtl">رسمنا هنا بـ <bdi>Code</bdi> ثم عملنا <bdi>Rasterization</bdi>. الغرض لسه <bdi>Diagram</bdi> في الحالتين، رغم إن طريقة التخزين مختلفة.</p>
+</section>
+
+<section id="files"><h2>03 / Files: from content to a saved artifact</h2>
+<div class="tiles"><div class="box"><h3>TXT</h3><p class="ar" lang="ar" dir="rtl">الـ <bdi>Text Editor</bdi> يحوّل الـ <bdi>Characters</bdi> لـ <bdi>Bytes</bdi> بقاعدة زي <bdi>UTF-8</bdi>. <bdi>Plain Text</bdi> مش بيخزّن صورة أو تنسيق فقرة كجزء من الصيغة.</p></div>
+<div class="box"><h3>DOCX · Editable source</h3><p class="ar" lang="ar" dir="rtl">الـ <bdi>Word Processor</bdi> بيحفظ <bdi>Package</bdi> فيه أجزاء للنص والـ <bdi>Styles</bdi> والـ <bdi>Images</bdi> وعلاقات بتربطهم. ده مفيد لما حد تاني مطلوب منه يعدّل.</p></div>
+<div class="box"><h3>PDF · Page output</h3><p class="ar" lang="ar" dir="rtl">الـ <bdi>PDF Export</bdi> بيحفظ وصف الصفحات وتوزيع عناصرها. ممكن الصفحة تضم <bdi>Text</bdi> و<bdi>Vector Graphics</bdi> و<bdi>Raster Images</bdi> مع بعض. مش مجرد صورة، ومش نفس نموذج التعديل بتاع <bdi>DOCX</bdi>.</p></div></div>
+<p class="ar" lang="ar" dir="rtl">تغيير <bdi>File Extension</bdi> مش <bdi>Conversion</bdi>. لو غيّرت اسم <bdi>PNG</bdi> وخليته ينتهي بـ <bdi>.svg</bdi>، الـ <bdi>Bytes</bdi> لسه هي نفسها. الـ <bdi>Conversion</bdi> بيعيد كتابة المحتوى بقواعد <bdi>File Format</bdi> تاني.</p></section>
+<section class="availability"><h2>04 / What to inspect in a report revision</h2>
+<ol class="compact"><li><strong>Meaning:</strong> Did a definition, claim, order or condition change?</li><li><strong>Visual Evidence:</strong> Is the asset a photo of an actual object, a teaching diagram, or an illustration? What does it let the reader verify?</li><li><strong>Layout:</strong> Do headings, captions and spacing show what belongs together?</li><li><strong>Delivery:</strong> Is the reader meant to edit the source document or just read/print the delivered pages?</li></ol>
+<p class="ar" lang="ar" dir="rtl">ممكن تراجع نفس الصفحة من الأربع نواحي. تحسين الـ <bdi>Layout</bdi> مش دليل إن الجملة بقت أوضح، وتغيير <bdi>PDF</bdi> لـ <bdi>DOCX</bdi> مش بيبدّل وظيفة الصورة في الشرح.</p>
+</section>
+<section class="refs"><h2>Sources &amp; related Atlas material</h2><p><a href="https://www.unicode.org/standard/principles.html">Unicode: characters and encodings</a> · <a href="https://www.w3.org/TR/SVG2/">W3C: SVG</a> · <a href="https://www.w3.org/TR/png-3/">W3C: PNG</a> · <a href="https://ecma-international.org/publications-and-standards/standards/ecma-376/">ECMA-376: Office Open XML</a> · <a href="https://pdfa.org/resource/iso-32000-pdf/">ISO 32000: PDF</a></p><p><a href="information-data.html">Information &amp; Data Representation</a> · <a href="visuals.html">Visuals: from seeing to producing</a> · <a href="visual-examples.html">Visual Examples</a> · <a href="../atlas/?view=paths&amp;trace=meaning-to-cad">From a diagram to a CAD object</a></p></section>
+</main>
+<script>
+const input=document.getElementById('value'), bytes=document.getElementById('bytes');
+function showBytes(){const data=new TextEncoder().encode(input.value);bytes.textContent=[...data].map(b=>b.toString(16).padStart(2,'0').toUpperCase()).join(' ')||'(empty)';}
+input.addEventListener('input',showBytes);showBytes();
+const source=document.getElementById('diagram-source'), resolution=document.getElementById('resolution'), raster=document.getElementById('raster'), rasterStatus=document.getElementById('raster-status'), download=document.getElementById('png');
+const markup=new XMLSerializer().serializeToString(source);
+document.getElementById('markup').textContent=markup;
+const pic=new Image();
+function rasterise(){const w=Number(resolution.value), h=Math.round(w*100/360);raster.width=w;raster.height=h;
+ raster.getContext('2d').drawImage(pic,0,0,w,h);
+ download.href=raster.toDataURL('image/png');download.hidden=false;rasterStatus.textContent=w+' × '+h+' pixels';}
+pic.addEventListener('load',rasterise);
+pic.addEventListener('error',()=>{rasterStatus.textContent='The raster preview could not be created.';});
+pic.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(markup);
+resolution.addEventListener('change',()=>{if(pic.complete&&pic.naturalWidth)rasterise();});
+</script></body></html>

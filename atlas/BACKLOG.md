@@ -8,6 +8,7 @@ Track an outcome once, under a shared node ID (or under an Atlas-wide capability
 | HVAC identity and relations | G03, G04 and G08 in [HVAC evidence](../topics/hvac.html) | Resolve the consequential distinctions with evidence; preserve competing records until approved. |
 | Visual explanation | Design/Diagrams/Computing | First connection path implemented; expand later with a worked illustration using immutable original references. |
 | Measurement | `C:temperature`, `X:forest:G6.1` | First cross-domain path implemented; add a traceable sensor example with a reference reading and its context. |
+| Computing entry: how files are made | [First lesson](../lessons/computing-files.html) | Compare one editable source and its exported output; then expand separately into image production, sentence/logical structure, and data-file formats. Keep the examples connected rather than starting new projects. |
 | Atlas provenance | [Active store](knowledge/manifest.json) | Add reviewed records or relationships to the shared data only; keep historical originals intact and identify any older page that still appears to be an active authority. |
 
 ## How to ship an addition
