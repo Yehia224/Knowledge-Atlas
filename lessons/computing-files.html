@@ -31,25 +31,29 @@
 <div class="box"><h3>Representation + File Format</h3><p class="ar" lang="ar" dir="rtl"><bdi>Raster</bdi> بيخزّن شبكة <bdi>Pixels</bdi> زي <bdi>PNG</bdi> أو <bdi>JPEG</bdi>. <bdi>Vector</bdi> بيوصف أشكال ومسارات. <bdi>SVG</bdi> يقدر يخزّن وصف <bdi>Vector</bdi> وممكن كمان يضم <bdi>Raster Image</bdi>.</p></div>
 </div>
 <div class="box"><span class="case-label">WORKED SPECIMEN · ORIGINAL CODE DRAWING</span><h3>Same diagram, two representations</h3>
-<p class="ar" lang="ar" dir="rtl">السهمين هنا بيوضحوا ترتيب الخطوات بس. غيّر الـ <bdi>Raster Resolution</bdi> وشوف إيه اللي بيتغير في الـ <bdi>PNG</bdi>، مع إن نفس الـ <bdi>SVG Source</bdi> لسه ثابت.</p>
-<div class="tiles"><div><strong>SVG · Shape commands</strong>
-<svg id="diagram-source" class="diagram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 100" width="360" height="100" role="img" aria-label="Controller to driver to winding: illustrative sequence">
-<title>Controller to driver to winding</title><rect width="360" height="100" fill="#fbfcfa"/>
+<p class="ar" lang="ar" dir="rtl">غيّر الـ <bdi>Raster Resolution</bdi> وشوف إيه اللي بيتغير في الـ <bdi>PNG</bdi>، مع إن نفس الـ <bdi>SVG Source</bdi> لسه ثابت.</p>
+<figure style="margin:.75rem 0 0"><div class="tiles"><div><strong>SVG · Shape commands</strong>
+<svg id="diagram-source" class="diagram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 100" width="360" height="100" role="img" aria-labelledby="sequence-title sequence-desc">
+<title id="sequence-title">Controller to driver to winding</title><desc id="sequence-desc">Arrows show the order of the three stages, not physical wiring.</desc><rect width="360" height="100" fill="#fbfcfa"/>
 <g fill="#e1efe4" stroke="#205943" stroke-width="2"><rect x="8" y="30" width="93" height="40" rx="5"/><rect x="133" y="30" width="93" height="40" rx="5"/><rect x="258" y="30" width="93" height="40" rx="5"/></g>
 <path d="M103 50H128m-6-6 6 6-6 6m106-6h25m-6-6 6 6-6 6" fill="none" stroke="#205943" stroke-width="2.4"/>
 <g fill="#162b22" font-family="sans-serif" font-size="13" text-anchor="middle"><text x="54" y="54">Controller</text><text x="179" y="54">Driver</text><text x="304" y="54">Winding</text></g>
 </svg><details><summary>Inspect SVG source</summary><pre id="markup"></pre></details></div>
-<div><strong>PNG · Pixel grid</strong><canvas id="raster" class="labcanvas" width="108" height="30" role="img" aria-label="Rasterised version of the same diagram"></canvas>
+<div><strong>PNG · Pixel grid</strong><canvas id="raster" class="labcanvas" width="108" height="30" role="img" aria-label="Controller, then Driver, then Winding. The arrows show sequence, not wiring."></canvas>
 <label for="resolution">Raster width <select id="resolution"><option value="108">108 px</option><option value="360">360 px</option><option value="720">720 px</option></select></label>
-<p id="raster-status" class="labmeta" role="status"></p><a id="png" class="chip" download="sequence.png" hidden>Download generated PNG</a></div></div></div>
+<p id="raster-status" class="labmeta" role="status"></p><a id="png" class="chip" download="sequence.png" hidden>Download generated PNG</a></div></div><figcaption id="sequence-caption" class="labmeta">Arrows show the order of the three stages, not physical wiring.</figcaption></figure></div>
 <p class="ar" lang="ar" dir="rtl">رسمنا هنا بـ <bdi>Code</bdi> ثم عملنا <bdi>Rasterization</bdi>. الغرض لسه <bdi>Diagram</bdi> في الحالتين، رغم إن طريقة التخزين مختلفة.</p>
 </section>
 
-<section id="files"><h2>03 / Files: from content to a saved artifact</h2>
+<section id="files"><h2>03 / Files: from content to a saved artifact</h2><p><a href="#pdf-proof">Jump to the verified PDF comparison →</a></p>
 <div class="tiles"><div class="box"><h3>TXT</h3><p class="ar" lang="ar" dir="rtl">الـ <bdi>Text Editor</bdi> يحوّل الـ <bdi>Characters</bdi> لـ <bdi>Bytes</bdi> بقاعدة زي <bdi>UTF-8</bdi>. <bdi>Plain Text</bdi> مش بيخزّن صورة أو تنسيق فقرة كجزء من الصيغة.</p></div>
 <div class="box"><h3>DOCX · Editable source</h3><p class="ar" lang="ar" dir="rtl">الـ <bdi>Word Processor</bdi> بيحفظ <bdi>Package</bdi> فيه أجزاء للنص والـ <bdi>Styles</bdi> والـ <bdi>Images</bdi> وعلاقات بتربطهم. ده مفيد لما حد تاني مطلوب منه يعدّل.</p></div>
 <div class="box"><h3>PDF · Page output</h3><p class="ar" lang="ar" dir="rtl">الـ <bdi>PDF Export</bdi> بيحفظ وصف الصفحات وتوزيع عناصرها. ممكن الصفحة تضم <bdi>Text</bdi> و<bdi>Vector Graphics</bdi> و<bdi>Raster Images</bdi> مع بعض. مش مجرد صورة، ومش نفس نموذج التعديل بتاع <bdi>DOCX</bdi>.</p></div></div>
 <p class="ar" lang="ar" dir="rtl">تغيير <bdi>File Extension</bdi> مش <bdi>Conversion</bdi>. لو غيّرت اسم <bdi>PNG</bdi> وخليته ينتهي بـ <bdi>.svg</bdi>، الـ <bdi>Bytes</bdi> لسه هي نفسها. الـ <bdi>Conversion</bdi> بيعيد كتابة المحتوى بقواعد <bdi>File Format</bdi> تاني.</p></section>
+<section id="pdf-proof"><h2>PDF Export Check</h2>
+<p class="ar" lang="ar" dir="rtl">صدّرنا نفس الـ <bdi>Diagram</bdi> مرتين. في نسخة الـ <bdi>Vector</bdi>، الـ <bdi>Extraction</bdi> طلّعت الـ <bdi>Paths</bdi> وأسماء الـ <bdi>Labels</bdi>. في نسخة الـ <bdi>Raster</bdi>، طلّعت الصورة، مش الـ <bdi>Labels</bdi> كنص. الـ <bdi>Caption</bdi> اتقرا كنص من النسختين، لأنه كان عنصر مستقل عن الرسمة.</p>
+<p class="ar" lang="ar" dir="rtl">اختبار الـ <bdi>Technical Writer</bdi>: هل معنى الـ <bdi>Arrow</bdi> واضح لو نقلنا الـ <bdi>Figure</bdi>؟ اختبار الـ <bdi>Publication Designer</bdi>: هل الـ <bdi>Caption</bdi> لسه مرتبط بالشكل في الصفحة؟ واختبار الـ <bdi>Export</bdi>: هل الـ <bdi>File</bdi> احتفظ بالعناصر المطلوبة؟ دي مسؤوليات للتجربة، مش توزيع ثابت للوظائف.</p>
+<p><a href="../atlas/?id=C%3Adiagram">Return to the Diagram record →</a></p></section>
 <section class="availability"><h2>04 / What to inspect in a report revision</h2>
 <ol class="compact"><li><strong>Meaning:</strong> Did a definition, claim, order or condition change?</li><li><strong>Visual Evidence:</strong> Is the asset a photo of an actual object, a teaching diagram, or an illustration? What does it let the reader verify?</li><li><strong>Layout:</strong> Do headings, captions and spacing show what belongs together?</li><li><strong>Delivery:</strong> Is the reader meant to edit the source document or just read/print the delivered pages?</li></ol>
 <p class="ar" lang="ar" dir="rtl">ممكن تراجع نفس الصفحة من الأربع نواحي. تحسين الـ <bdi>Layout</bdi> مش دليل إن الجملة بقت أوضح، وتغيير <bdi>PDF</bdi> لـ <bdi>DOCX</bdi> مش بيبدّل وظيفة الصورة في الشرح.</p>

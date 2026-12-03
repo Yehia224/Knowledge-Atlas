@@ -103,6 +103,8 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  assert(new URL(await starter.getAttribute('href')).pathname.endsWith('/lessons/computing-files.html'));
  await mobile.goto(await starter.getAttribute('href'));
  await mobile.getByRole('heading',{name:'How Files Are Made',exact:true}).waitFor();
+ assert.equal(await mobile.locator('figure figcaption#sequence-caption').innerText(),'Arrows show the order of the three stages, not physical wiring.');
+ await mobile.locator('#pdf-proof').getByRole('heading',{name:'PDF Export Check',exact:true}).waitFor();
  await mobile.getByLabel('Type a term to inspect its UTF-8 bytes').fill('Aé');
  assert.equal(await mobile.locator('#bytes').innerText(),'41 C3 A9');
  await mobile.getByLabel('Raster width').selectOption('720');

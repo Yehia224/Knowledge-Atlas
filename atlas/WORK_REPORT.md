@@ -37,3 +37,8 @@ Run `node atlas/test.mjs` for ID preservation, relationship integrity, search an
 - Added three traversable paths covering Heat to Design, Temperature Measurement, and Diagram to CAD, with trace data in the existing knowledge store. Nine scoped links reuse existing IDs; historic links and approval unchanged.
 - The same Temperature record connects measurement to thermal design. Diagram representation and CAD objects remain distinct. Unresolved situations are stated, not filled with generic links or made into mandatory stages.
 - Tests cover direction, sources, continuity, mobile navigation, and movement between domains through a shared record.
+
+## Diagram: topic-first and role-first applied
+- Topic-first identifies the relationship encoded by the arrow, not just the drawn path. The teaching specimen explicitly says sequence, not physical wiring.
+- Role-first adds checked handoffs: communicate the intended meaning in a Caption, associate it with the figure, and inspect the delivered export. These are tasks; job titles are examples, not exclusive assignments.
+- Reproduce the A4 proof with a static site running: `ATLAS_TEST_URL=http://localhost:8000 node atlas/diagram-pdf-proof.cjs /tmp/atlas-diagram-proof` with Playwright/Chromium and Python PyMuPDF installed. Both figures come from the same SVG; the alternate PDF uses the lesson's 720×200 PNG. The script asserts native paths and all three labels in the Vector PDF, one image and no native labels in the Raster PDF, and an extractable separate Caption in both. OCR was not run, no original private report was used, and nothing here claims all PDF exporters preserve the same objects.
