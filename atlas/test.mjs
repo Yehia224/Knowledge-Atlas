@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {buildAtlas,normalize,isBrowse,parseJSONL} from './model.mjs';
-import {verifyJourneys,journeys} from './journeys.mjs';
+import {verifyJourneys,journeys,answerForSearch} from './journeys.mjs';
 import {readHistoricalInputs,recoverHistoricalAtlas} from './import-history.mjs';
 const get = path => readFileSync(new URL('../'+path,import.meta.url),'utf8');
 const json=path=>JSON.parse(get(path));
@@ -33,6 +33,18 @@ assert.throws(()=>buildAtlas({records:[...records,records[0]],relations,manifest
 assert.throws(()=>buildAtlas({records,relations:[...relations,{id:'test:dangling',subject:'missing',object:records[0].id,predicate:'links'}],manifest}),/duplicate relation/);
 assert.equal(model.nodes.get('W:cooling_loads').source,new URL('../explore.html#W%3Acooling_loads',import.meta.url).href);
 verifyJourneys(model);
+for (const q of ['HVAC Engineer','HVAC Design Engineer','مُهَنْدِس تكييف']) {
+ assert.equal(answerForSearch({q,view:'explore'}),'hvac');
+ assert.equal(answerForSearch({q,topic:'hvac'}),'hvac');
+}
+for (const scope of [{id:'W:hvac_design_engineer'},{view:'graph'},{type:'ROLE'},{topic:'computing'}])
+ assert.equal(answerForSearch({q:'HVAC Engineer',...scope}),null);
+assert.equal(answerForSearch({q:'HVAC Controls Engineer'}),null);
+assert.equal(answerForSearch({q:'Diagram'}),null);
+const shop=model.edges.get('A:shop-preparation-output');
+assert.equal(shop.subject,'W:hvac_shopdrawings');
+assert.equal(shop.object,'E:n_work_deliverables_03');
+assert.match(shop.status,/not approved/);
 const valid=journeys.hvac;
 assert.throws(()=>verifyJourneys(model,{hvac:{...valid,links:[['Missing','INVALID','hvac']]}}),/Unknown record/);
 assert.throws(()=>verifyJourneys(model,{hvac:{...valid,steps:[{title:'Example',explanation:'Example',evidence:['not-in-sources']}]}}),/Untraceable step/);

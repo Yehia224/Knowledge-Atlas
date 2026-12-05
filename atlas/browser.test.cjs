@@ -78,6 +78,26 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  await mobile.getByRole('link',{name:'Back to the HVAC answer'}).click();
  await journey.waitFor();
  await mobile.locator('.hit').first().waitFor();
+ const roleSearch=mobile.locator('#query');
+ for(const [route,q] of [['/atlas/','HVAC Engineer'],['/atlas/?topic=hvac','مهندس تكييف']]){
+  await mobile.goto(root+route);
+  await roleSearch.fill(q);await roleSearch.press('Enter');
+  await journey.getByRole('heading',{name:'HVAC Engineer',exact:true}).waitFor();
+  assert.equal(await journey.count(),1);
+  assert.equal(await journey.locator('details').getAttribute('open'),null);
+  assert(await journey.evaluate(j=>Boolean(j.compareDocumentPosition(document.querySelector('.hit')) & Node.DOCUMENT_POSITION_FOLLOWING)));
+  for(const phrase of ['Cooling Load','Load Report','System Selection','Design Drawings','Shop Drawings','Technical Office'])
+   assert((await journey.locator('.journey-steps').innerText()).includes(phrase));
+  assert(await mobile.locator('.hit').count()>0);
+ }
+ await journey.getByText('Sources & related records',{exact:true}).click();
+ await journey.getByRole('link',{name:'HVAC Shop Drawings · process',exact:true}).click();
+ await mobile.locator('.detail').getByText('W:hvac_shopdrawings',{exact:true}).waitFor();
+ assert(!new URL(mobile.url()).searchParams.has('q'));
+ await mobile.goto(root+'/atlas/');
+ await roleSearch.fill('HVAC Controls Engineer');await roleSearch.press('Enter');
+ await mobile.locator('.hit').first().waitFor();
+ assert.equal(await journey.count(),0);
  await mobile.goto(root+'/atlas/');
  await mobile.getByRole('link',{name:'From a sensor to a defensible reading'}).click();
  const trace=mobile.getByRole('article',{name:'Knowledge connection path'});

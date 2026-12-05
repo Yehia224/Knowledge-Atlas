@@ -1,5 +1,5 @@
 import {loadAtlas,gardens,origins,safe,predicate,isBrowse,label} from './model.mjs';
-import {journeys} from './journeys.mjs';
+import {journeys,answerForSearch} from './journeys.mjs';
 const $=q=>document.querySelector(q);
 const keys=['view','q','origin','type','garden','topic','project','parent','id','page','ring','trace'];
 const read=()=>Object.fromEntries(new URLSearchParams(location.search));
@@ -92,9 +92,9 @@ function projectsView(){
    icon:p.id==='design'?'design':p.id==='forest'||p.id==='hvac'?'mep':p.id==='energy'?'science':'research'},
    {view:'explore',project:p.id,id:'P:'+p.id}))));
 }
-function journeyPanel(key){
+function journeyPanel(key,{search=false}={}){
  const j=journeys[key];
- if(!j||state.q||state.origin||state.type||state.view==='graph'||(state.id&&state.id!==model.topics[key]?.focus))return null;
+ if(!j||(!search&&(state.q||state.origin||state.type||state.view==='graph'||(state.id&&state.id!==model.topics[key]?.focus))))return null;
  const list=el('ol',{class:'journey-steps'},j.steps.map((s,i)=>el('li',{class:'journey-step'},
    el('h4',{dir:'rtl',lang:'ar'},mixed((i+1)+'. '+s.title)),rtl(s.explanation))));
  const refs=el('details',{class:'details-toggle journey-references'},
@@ -102,7 +102,7 @@ function journeyPanel(key){
    el('ul',{class:'source-links'},Object.values(j.sources).map(([name,url])=>el('li',{},ext(name,url)))),
    div('topic-links',j.links.map(([text,id,topic])=>nav(text,{view:'explore',topic,id},'chip',{}))));
  return el('section',{class:'journey','aria-label':'Unified HVAC answer','data-answer':j.id},
-   el('h3',{},j.title),el('p',{class:'journey-question',dir:'rtl',lang:'ar'},mixed(j.question)),
+   el('h3',{},search?j.searchTitle:j.title),search?rtl(j.searchIntro):null,el('p',{class:'journey-question',dir:'rtl',lang:'ar'},mixed(j.question)),
    rtl(j.intro),list,el('p',{class:'journey-limit',dir:'rtl',lang:'ar'},mixed(j.outcome)),refs);
 }
 function topicHeading(){
@@ -309,12 +309,13 @@ function render(){
  if(!scope&&!state.id){out.replaceChildren(home(view));return;}
  const rows=model.search({...state,query:state.q});
  const header=topicHeading();
+ const searchAnswer=answerForSearch(state);
  if(view==='graph'&&n&&!state.q&&!state.origin&&!state.type){
    out.replaceChildren(header??div(''),div('graph-area',graph(n),details(n,view)));return;
  }
  const selected=n??(!state.id&&view==='graph'&&state.topic?model.nodes.get(model.topics[state.topic]?.focus):null);
  const record=selected||!state.id?details(selected,view):div('detail',title('Record not found'),p('This ID is not part of the current public dataset.',{class:'muted'}));
- out.replaceChildren(header??div(''),div(selected?'row-layout selected':'row-layout',resultList(rows,selected,view),view==='graph'&&selected?div('selected-record',graph(selected),record):record));
+ out.replaceChildren(...(searchAnswer?[journeyPanel(searchAnswer,{search:true})]:[]),header??div(''),div(selected?'row-layout selected':'row-layout',resultList(rows,selected,view),view==='graph'&&selected?div('selected-record',graph(selected),record):record));
 }
 document.addEventListener('click',e=>{
  const a=e.target.closest('a[data-route]');

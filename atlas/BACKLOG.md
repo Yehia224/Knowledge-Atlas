@@ -4,8 +4,8 @@ Track an outcome once, under a shared node ID (or under an Atlas-wide capability
 
 | Work | Shared scope | Next verifiable result |
 |---|---|---|
-| HVAC learning example | `E:n_engineering_building_01`, `W:cooling_loads` | Recover one traceable worked case, or record exactly which project artifact is missing. Do not guess input values. |
-| HVAC identity and relations | G03, G04 and G08 in [HVAC evidence](../topics/hvac.html) | Resolve the consequential distinctions with evidence; preserve competing records until approved. |
+| HVAC learning example | `E:n_engineering_building_01`, `W:cooling_loads` | The answer is reachable from searched role names. Recover one traceable worked case, or record exactly which project artifact is missing. Do not guess input values. |
+| HVAC identity and relations | G03, G04 and G08 in [HVAC evidence](../topics/hvac.html) | G03: show the process-to-document handoff in the pilot; keep both IDs and review status. G04 and G08 remain open. |
 | Visual explanation | Design/Diagrams/Computing | Diagram record connects purpose, roles, formats, and a worked PDF comparison. Next compare a Flowchart or Schematic to this sequence without forcing a fixed taxonomy. |
 | Measurement | `C:temperature`, `X:forest:G6.1` | First cross-domain path implemented; add a traceable sensor example with a reference reading and its context. |
 | Computing entry: how files are made | [First lesson](../lessons/computing-files.html) | Compare one editable source and its exported output; then expand separately into image production, sentence/logical structure, and data-file formats. Keep the examples connected rather than starting new projects. |
