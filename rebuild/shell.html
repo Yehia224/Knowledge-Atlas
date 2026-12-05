@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Knowledge Atlas</title>
+<style>
+:root{--ink:#172923;--muted:#3b5650;--paper:#f6f7f2;--line:#cbdad1;--accent:#185c48;--pale:#e3f2ea;--sand:#fff4dc;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body{margin:0}button,input{font:inherit}a{color:var(--accent)}[dir="rtl"]{text-align:right;line-height:1.85}[hidden]{display:none!important}h1,h2,h3,h4,p{margin:0}p+p{margin-top:8px}h1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.05;overflow-wrap:anywhere}h2{font-size:clamp(1.2rem,3vw,1.65rem)}h3{font-size:1.1rem}a,button,summary{touch-action:manipulation}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #167e61;outline-offset:3px}
+.mast{background:#142c24;color:#ecfff5}.wrap{width:min(960px,100% - 36px);margin-inline:auto}.mast .wrap{padding-block:18px;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{color:inherit;font-weight:750;text-decoration:none;display:grid;align-items:center;min-height:44px}.edition{font-size:.76rem;letter-spacing:.1em;color:#cdf1df;text-align:right}
+.search{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin:24px 0 22px}.search label{font-weight:750}.search div{display:flex;gap:8px}.search input{flex:1;min-width:0;border:1px solid #92a59a;border-radius:9px;background:white;padding:11px 12px;min-height:48px}.search button{background:var(--accent);color:white;border:0;border-radius:9px;padding:0 15px;font-weight:700}
+main{padding-bottom:48px}.eyebrow{text-transform:uppercase;color:var(--accent);letter-spacing:.12em;font-size:.78rem;font-weight:750}.hero{display:grid;gap:12px;padding:24px;background:var(--pale);border:1px solid #bfdacc;border-radius:16px}.hero p{font-size:1.06rem}.introline{font-weight:700}.home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}.tile{display:grid;gap:8px;text-decoration:none;background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:14px;padding:18px}.tile strong{color:var(--accent)}.tile:hover,.cross:hover{border-color:var(--accent)}.tile-mark{display:flex;align-items:center;gap:7px;height:42px;color:#39866e}.tile-mark i{display:block;width:14px;height:14px;border:2px solid currentColor;border-radius:50%}.tile-mark b{height:2px;width:26px;background:currentColor}
+.unit{margin-top:26px;display:grid;gap:14px}.band{background:#e9eeea;padding:9px 13px;border-radius:6px}.sub{color:var(--muted)}
+.flow{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:16px}.flow li{position:relative;border:1px solid var(--line);background:#fff;border-radius:9px;padding:10px;display:grid;gap:4px}.flow li:not(:last-child)::after{content:"→";position:absolute;right:-15px;top:10px;color:var(--accent);font-weight:700}.flow b{font-size:.98rem}.flow span{font-size:.86rem;color:var(--muted);overflow-wrap:anywhere}
+.group{display:grid;gap:10px}.group+.group{border-top:1px solid var(--line);padding-top:16px}.group h3{color:var(--accent)}.entry{display:grid;gap:8px;background:#fff;border:1px solid var(--line);border-left:4px solid #7bb19e;border-radius:8px;padding:13px 15px;scroll-margin-top:8px}.tag{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.entry ul{display:grid;gap:7px;list-style:none;padding:0;margin:0}.entry li{padding-inline-start:9px;border-inline-start:2px solid var(--line)}
+details{border-top:1px solid var(--line)}summary{padding-block:10px;color:var(--accent);font-weight:650;cursor:pointer;min-height:42px}.sources ul{margin:0 0 6px;padding-inline-start:20px;line-height:1.65}.crosses{display:flex;flex-wrap:wrap;gap:8px}.cross{border:1px solid var(--line);background:#fff;display:inline-grid;min-height:44px;align-items:center;border-radius:7px;padding:6px 12px;text-decoration:none;font-weight:650}.limit{margin-top:23px;padding:13px 15px;background:var(--sand);border-radius:8px;display:grid;gap:7px}.limit h2{font-size:1.06rem}.noanswer{margin-top:16px}.skip{position:absolute;top:-200px}.skip:focus{top:8px;background:white;padding:9px;z-index:2}.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:590px){.wrap{width:calc(100% - 28px)}.home-grid,.flow{grid-template-columns:1fr}.hero{padding:17px}.flow{gap:18px}.flow li{display:flex;justify-content:space-between;gap:8px;align-items:center}.flow li:not(:last-child)::after{content:"↓";inset:auto auto -19px 12px}.search button{padding-inline:12px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to answer</a>
+<header class="mast"><div class="wrap"><a class="brand" href="#">Knowledge Atlas</a><span class="edition">REBUILD / 01</span></div></header>
+<div class="wrap">
+<form class="search" role="search"><label for="query">Search the Atlas</label><div><input id="query" type="search" autocomplete="off" placeholder="HVAC Engineer, Diagram…"><button>Search</button></div></form>
+<p id="announcement" class="visually-hidden" aria-live="polite"></p>
+<main id="content" tabindex="-1"></main>
+<noscript>Enable JavaScript to browse the two included topics. No server is needed.</noscript>
+</div>
+<script type="application/json" id="knowledge">@@KNOWLEDGE@@</script>
+<script>
+"use strict";
+const db=JSON.parse(document.getElementById('knowledge').textContent);
+const topics=new Map(db.topics.map(t=>[t.id,t]));
+const REPO='https://github.com/Yehia224/Knowledge-Atlas/blob/2707dd7e7de2b86b018a6481bb9c647af348e310/';
+const main=document.getElementById('content'),query=document.getElementById('query'), announcement=document.getElementById('announcement');
+function el(tag,attrs={},...children){
+ const n=document.createElement(tag);
+ for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);
+ for(const c of children.flat(Infinity))if(c!=null)n.append(c);
+ return n;
+}
+function rtl(s,attrs={}){
+ const segments=s.split(/([A-Za-z][A-Za-z0-9]*(?:(?:[ /&-]+)[A-Za-z0-9]+)*)/g);
+ return el('p',{dir:'rtl',lang:'ar',...attrs},segments.map((x,i)=>i%2?el('bdi',{dir:'ltr',lang:'en'},x):x));
+}
+const normalize=s=>s.normalize('NFKD').toLowerCase().replace(/\p{M}/gu,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+function sourceList(ids){
+ return el('details',{class:'sources'},el('summary',{},'Sources'),
+  el('ul',{},[...new Set(ids)].map(id=>{const [label,path]=db.sources[id];return el('li',{},el('a',{href:REPO+path,target:'_blank',rel:'noopener noreferrer'},label));})));
+}
+function record(id,role=false){
+ const [title,kind,statements,sources]=db.records[id];
+ return el('article',{class:'entry','data-record':id},el('span',{class:'tag'},kind),el('h4',{},title),
+   role?el('ul',{},statements.map(s=>el('li',{dir:'rtl'},rtl(s)))):statements.map(s=>rtl(s)),sourceList(sources));
+}
+function flow(steps){
+ return el('ol',{class:'flow',style:'--n:'+steps.length,'aria-label':'Read from first step to last'},
+   steps.map(([verb,delivery])=>el('li',{},el('b',{},verb),el('span',{},delivery))));
+}
+function unit(s){
+ return el('section',{class:'unit'},el('h2',{class:'band'},s.title),s.intro?rtl(s.intro,{class:'sub'}):null,
+  s.flow?flow(s.flow):null,
+  s.groups?.map(([title,ids])=>el('section',{class:'group'},el('h3',{},title),ids.map(id=>record(id,true)))),
+  s.records?.map(id=>record(id)),
+  s.facts?.map(([title,detail])=>el('article',{class:'entry'},el('h3',{},title),rtl(detail))),
+  s.sources?sourceList(s.sources):null,
+  s.cross?el('nav',{class:'crosses','aria-label':'Related topics'},s.cross.map(id=>el('a',{class:'cross',href:'#'+id},topics.get(id).title+' ↗'))):null);
+}
+function topic(t){
+ main.replaceChildren(el('article',{'data-topic':t.id},
+  el('div',{class:'hero'},el('p',{class:'eyebrow'},t.category),el('h1',{},t.title),rtl(t.question,{class:'introline'}),rtl(t.answer)),
+  t.sections.map(unit),el('aside',{class:'limit'},el('h2',{},'Scope & open gaps'),rtl(t.limits))));
+ announcement.textContent=t.title+' answer opened.';
+ document.title=t.title+' · Knowledge Atlas';
+}
+function home(miss=''){
+ main.replaceChildren(el('section',{class:'hero'},el('p',{class:'eyebrow'},'A question-first atlas'),el('h1',{},'Knowledge Atlas'),
+  rtl('ابدأ بسؤال. اقرأ الإجابة من مكان واحد، وافتح المصادر بس لو احتجت تراجعها.')),
+  miss?el('section',{class:'limit noanswer',role:'status'},el('h2',{},'Not covered yet'),rtl('لسه ما عندناش إجابة للسؤال ده في النسخة دي: '+miss)):null,
+  el('nav',{class:'home-grid','aria-label':'Available topics'},db.topics.map(t=>el('a',{href:'#'+t.id,class:'tile'},
+   el('span',{class:'tile-mark','aria-hidden':'true'},el('i'),el('b'),el('i'),el('b'),el('i')),
+   el('span',{class:'eyebrow'},t.category),el('strong',{},t.title),rtl(t.question)))));
+ document.title='Knowledge Atlas';
+ announcement.textContent=miss?'No supported answer for this query.':'Two available topics.';
+}
+function route(){
+ const slug=location.hash.slice(1);
+ if(topics.has(slug)){query.value=topics.get(slug).title;topic(topics.get(slug));}else{query.value='';home();}
+}
+document.querySelector('form').addEventListener('submit',e=>{
+ e.preventDefault();
+ const lookup=normalize(query.value);
+ if(!lookup){location.hash='';home();return;}
+ const match=db.topics.find(t=>t.aliases.some(a=>normalize(a)===lookup));
+ if(match){
+  if(location.hash==='#'+match.id)topic(match);else location.hash=match.id;
+ }else{
+  const here=new URL(location.href);here.hash='';history.replaceState(null,'',here.href);
+  home(query.value.trim());
+ }
+});
+document.querySelector('.skip').addEventListener('click',e=>{e.preventDefault();main.focus();});
+window.addEventListener('hashchange',()=>{route();main.focus({preventScroll:true});window.scrollTo(0,0);});
+route();
+</script>
+</body>
+</html>

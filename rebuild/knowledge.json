@@ -1,0 +1,396 @@
+{
+  "sources": {
+    "mep": [
+      "Atlas · MEP workplace, handoff and tools",
+      "articles/mep.html#roles"
+    ],
+    "hvac": [
+      "Atlas · HVAC roles, scope and open evidence",
+      "topics/hvac.html"
+    ],
+    "heat": [
+      "Energy and Work · heat-to-design trace",
+      "atlas/knowledge/traces.json"
+    ],
+    "role": [
+      "World of Work and Energy · historical role records and review",
+      "atlas/knowledge/relations-05.jsonl"
+    ],
+    "diagram": [
+      "Atlas · Diagram record and its four facets",
+      "atlas/knowledge/records-10.jsonl#L46"
+    ],
+    "visuals": [
+      "Computing and Design · visual meaning and editing",
+      "lessons/visuals.html"
+    ],
+    "files": [
+      "Computing · file experiment and observed outputs",
+      "lessons/computing-files.html#pdf-proof"
+    ],
+    "diagram-test": [
+      "Atlas · method comparison and reproduction instructions",
+      "atlas/WORK_REPORT.md"
+    ],
+    "automation": [
+      "World of Work · Software and engineering automation",
+      "atlas/knowledge/records-05.jsonl#L4"
+    ],
+    "cad": [
+      "Computing · CAD tool and shared context",
+      "atlas/knowledge/records-10.jsonl#L23"
+    ]
+  },
+  "records": {
+    "hvac-design": [
+      "HVAC Design Engineer",
+      "Role",
+      [
+        "مكتب استشاري أو فريق Design.",
+        "يحوّل متطلبات المبنى لـ Design Conditions، يحسب Cooling Load، ويستخدم النتيجة في System Selection قبل ما يسلّم Load Report وDesign Drawings.",
+        "يحتاج Heat Transfer وPsychrometrics عشان يفرّق بين حمل الحرارة وحمل الرطوبة. HAP مثال لأداة حساب، لكن اختيار المدخلات والحكم على النتيجة مسؤولية المهندس."
+      ],
+      [
+        "mep",
+        "hvac",
+        "heat"
+      ]
+    ],
+    "technical-office": [
+      "MEP Technical Office Engineer",
+      "Role",
+      [
+        "عادةً عند MEP Contractor في المثال الموجود عندنا.",
+        "يستلم Design Drawings ويجهّز Shop Drawings وSubmittals: تفاصيل المسارات، المعدات الفعلية، وحيّز الوصول. إعداد الرسومات Task؛ والـ Shop Drawings هي Deliverable.",
+        "هنا الـ Skill المهمة هي قراءة التصميم وتحويله لتفاصيل قابلة للتنسيق والتنفيذ. Revit مثال لأداة Modeling وCoordination، مش شرط لكل شركة."
+      ],
+      [
+        "mep",
+        "hvac"
+      ]
+    ],
+    "hvac-site": [
+      "Mechanical / HVAC Site Engineer",
+      "Role",
+      [
+        "في فريق التنفيذ عند MEP Contractor.",
+        "يستلم الرسومات الصادرة للتنفيذ، يتابع التركيب ويراجع الحالة في الموقع. من المخرجات Installation وInspection Records.",
+        "يحتاج قراءة الرسومات ومراجعة التنفيذ والـ Interfaces مع باقي التخصصات. المصادر هنا ما بتحددش Software إلزامي للدور."
+      ],
+      [
+        "mep",
+        "hvac"
+      ]
+    ],
+    "hvac-controls": [
+      "HVAC Controls / BMS Engineer",
+      "Role",
+      [
+        "في فريق Controls أو Controls Integrator؛ ممكن يكون ضمن جهة أكبر حسب العقد.",
+        "يحوّل طريقة التشغيل المطلوبة لـ Control Sequences ويشتغل على Points وPanels وProgramming وIntegration.",
+        "المهم فهم System Behavior ومنطق الاستجابة للـ Sensors، مش مجرد استخدام برنامج. المصادر هنا ما بتثبتش منصة BMS واحدة لكل الشغل."
+      ],
+      [
+        "hvac"
+      ]
+    ],
+    "application": [
+      "Manufacturer Application Engineer",
+      "Role",
+      [
+        "عند Equipment Manufacturer في المثال الموجود.",
+        "يستخدم ظروف التشغيل واحتياجات التصميم عشان يراجع ملاءمة المعدات ويقدّم Equipment Selection Data. ده دعم لاختيار المعدّة، مش اعتماد تصميم النظام كله.",
+        "يحتاج قراءة Performance Data ومقارنة ظروف التشغيل بحدود المعدّة. الأداة الخاصة بالدور مش محددة في السجلات دي."
+      ],
+      [
+        "mep",
+        "hvac"
+      ]
+    ],
+    "commissioning": [
+      "Commissioning Engineer",
+      "Role",
+      [
+        "ضمن جهة Commissioning أو فريق المشروع، حسب توزيع المسؤوليات.",
+        "يتحقق إن النظام بيحقق المتطلبات ويسجّل Test Evidence. دوره ممكن يبدأ قبل التسليم، مش مجرد اختبار بعد التركيب.",
+        "يربط المتطلبات بنتيجة قابلة للقياس، ويفرّق بين خلل التنفيذ وخلل التشغيل. السجلات هنا لا تحدد Software واحد."
+      ],
+      [
+        "mep",
+        "hvac"
+      ]
+    ],
+    "facility": [
+      "Facility / O&M Engineer",
+      "Role",
+      [
+        "في Facility Management بعد التسليم وأثناء التشغيل.",
+        "يتابع التشغيل والصيانة ويحلّل الأعطال، وبيطلع Operation وMaintenance Records.",
+        "يحتاج يقرا سلوك النظام ويقارن الأداء بالمطلوب. ما عندناش من المثال أداة إلزامية أو قائمة Skills كاملة."
+      ],
+      [
+        "mep",
+        "hvac"
+      ]
+    ],
+    "drawing": [
+      "Design Drawings",
+      "Deliverable",
+      [
+        "تنقل قرار التصميم وحدوده لفريق التنفيذ. مش هي تفاصيل تركيب المعدّات الفعلية، ومش كل Design Drawing هو Diagram."
+      ],
+      [
+        "mep",
+        "visuals"
+      ]
+    ],
+    "diagram": [
+      "Diagram",
+      "Visual Representation",
+      [
+        "بيختار علاقات معينة ويخلّيها ظاهرة: ترتيب، تركيب، حركة، أو روابط بين عناصر. الشكل وحده ما بيحددش المعنى."
+      ],
+      [
+        "diagram",
+        "visuals"
+      ]
+    ],
+    "arrow": [
+      "Arrow",
+      "Visual Element",
+      [
+        "في مثال Controller → Driver → Winding السهم يوضح Sequence، مش Wiring. لو السهم ظهر على مسار سائل في Schematic، ممكن يقصد Flow. الـ Context والـ Label هما اللي بيحددوا هو بيقول إيه."
+      ],
+      [
+        "diagram",
+        "visuals"
+      ]
+    ],
+    "caption": [
+      "Caption",
+      "Document Element",
+      [
+        "في المثال الـ Caption نص منفصل عن الصورة: بيحافظ على تفسير الأسهم لما الرسم يتنقل. ما ينفعش نفترض إن شكل السهم أو اسم الملف يكفي."
+      ],
+      [
+        "diagram",
+        "files"
+      ]
+    ],
+    "authoring": [
+      "Production",
+      "Responsibility",
+      [
+        "Information Design يحدد العلاقة اللي القارئ محتاج يشوفها؛ Graphic Designer ممكن يرسمها؛ Technical Writer يكتب تفسيرها؛ Publication Designer يراجع وجود الشكل والـ Caption مع بعض. الأدوار ممكن تتجمع عند نفس الشخص."
+      ],
+      [
+        "diagram",
+        "visuals"
+      ]
+    ],
+    "export": [
+      "SVG, PNG & PDF",
+      "File Formats",
+      [
+        "ممكن تنتج نفس الـ Diagram بكود أو Vector Editor. SVG يقدر يحمل Paths وText؛ PNG بيحمل Pixels؛ وPDF يقدر يحتوي على Vector Objects أو صورة أو الاتنين. ده اختلاف في التمثيل، مش تغيير في وظيفة الرسم."
+      ],
+      [
+        "diagram",
+        "visuals",
+        "files"
+      ]
+    ],
+    "extraction": [
+      "Extraction & Vectorization",
+      "Methods",
+      [
+        "Extraction تقرأ Text أو Paths اللي موجودين أصلًا. لو الصفحة صورة، Vectorization بتقدّر Paths من الـ Pixels؛ ما بترجعش المعنى أو البنية الأصلية بشكل مضمون."
+      ],
+      [
+        "diagram",
+        "files"
+      ]
+    ],
+    "tool-work": [
+      "Using a Tool vs. Extending It",
+      "Responsibility",
+      [
+        "الـ HVAC Engineer ممكن يستخدم AutoCAD عشان يطلع رسم. اللي بيعمل Add-in أو Automation بيخلّي البرنامج ينفّذ خطوة متكررة أو يضيف طريقة شغل. أما Software Developer اللي بيبني الـ Tool فبيطوّر التطبيق نفسه. دي 3 مسؤوليات مختلفة، حتى لو ممكن شخص واحد يعمل أكتر من واحدة."
+      ],
+      [
+        "mep",
+        "automation",
+        "cad"
+      ]
+    ]
+  },
+  "topics": [
+    {
+      "id": "hvac",
+      "title": "HVAC Engineer",
+      "category": "Field / Roles / Responsibilities",
+      "aliases": [
+        "hvac",
+        "hvac engineering",
+        "hvac engineer",
+        "hvac design engineer",
+        "مهندس تكييف",
+        "مهندس تصميم تكييف",
+        "تكييف"
+      ],
+      "question": "مين بيعمل إيه في HVAC، وفين وليه؟",
+      "answer": "HVAC Engineering هو الـ Field. أما HVAC Engineer فاسم عام مش كفاية يحدد الوظيفة. نفس النظام ممكن يعدّي على ناس مختلفة، وكل واحد عنده قرار ومخرج مختلف: تصميم، تفاصيل تنفيذ، تركيب، تحكم، تحقق من الأداء، وتشغيل.",
+      "sections": [
+        {
+          "title": "Follow one system",
+          "intro": "الـ Control وEquipment Selection ممكن يمشوا بالتوازي مع التصميم والتنفيذ؛ ده مسار لتوضيح الـ Handoffs مش جدول زمني إلزامي.",
+          "flow": [
+            [
+              "Design",
+              "Design Drawings"
+            ],
+            [
+              "Detail",
+              "Shop Drawings"
+            ],
+            [
+              "Install",
+              "Installed system"
+            ],
+            [
+              "Verify",
+              "Test evidence"
+            ],
+            [
+              "Operate",
+              "Operation records"
+            ]
+          ]
+        },
+        {
+          "title": "Roles and what they hand off",
+          "intro": "كل دور هنا مربوط بمكان شغل نموذجي، وبالمخرج والـ Knowledge أو الـ Skill أو الـ Software اللي بيخدمه، مش مجرد قائمة برامج.",
+          "groups": [
+            [
+              "Design & construction",
+              [
+                "hvac-design",
+                "technical-office",
+                "hvac-site"
+              ]
+            ],
+            [
+              "Equipment & controls",
+              [
+                "application",
+                "hvac-controls"
+              ]
+            ],
+            [
+              "Verification & operation",
+              [
+                "commissioning",
+                "facility"
+              ]
+            ]
+          ]
+        },
+        {
+          "title": "Read the same work from another angle",
+          "intro": "نوع الشغل اللي بتعمله يحدد قيمة الأداة ليك. ونفس الـ Drawing ممكن يحتوي Diagram، لكن اختيار معنى الشكل مش نفس مسؤولية إصداره للتنفيذ.",
+          "records": [
+            "tool-work",
+            "drawing"
+          ],
+          "cross": [
+            "diagram"
+          ]
+        }
+      ],
+      "limits": "السبع Roles دول بيغطّوا المسار ده، مش كل الوظائف في الـ Field. نفس الشخص ممكن يمسك أكتر من Role، والأماكن نموذجية مش شروط توظيف. سجل الـ Role وسجل الـ Occupation اللي بنفس الاسم في النسخة السابقة لسه ما ادمجوش. مافيش هنا اعتماد لتصنيف نهائي أو بيانات كفاية لاختيار Equipment Capacity لمبنى."
+    },
+    {
+      "id": "diagram",
+      "title": "Diagram",
+      "category": "Meaning / Production / Delivery",
+      "aliases": [
+        "diagram",
+        "diagrams",
+        "arrow",
+        "pdf",
+        "vectorization",
+        "مخطط",
+        "رسوم توضيحيه",
+        "فيكتور"
+      ],
+      "question": "إزاي أفصل بين شكل الـ Diagram ومعناه وطريقة إنتاجه والملف اللي وصلني؟",
+      "answer": "ابدأ بأربع أسئلة مختلفة: إيه الـ Element؟ بيعبّر عن إيه في المثال ده؟ مين أنتجه وبأي طريقة؟ وإيه الموجود فعليًا في الملف؟ تقدر تغيّر طريقة الإنتاج أو الـ Format من غير ما تغيّر المعنى.",
+      "sections": [
+        {
+          "title": "Read the meaning",
+          "flow": [
+            [
+              "Controller",
+              "Sequence"
+            ],
+            [
+              "Driver",
+              "Sequence"
+            ],
+            [
+              "Winding",
+              "Not wiring"
+            ]
+          ],
+          "records": [
+            "diagram",
+            "arrow",
+            "caption"
+          ]
+        },
+        {
+          "title": "Build and deliver",
+          "records": [
+            "authoring",
+            "export",
+            "extraction",
+            "tool-work"
+          ]
+        },
+        {
+          "title": "Check the delivered file",
+          "intro": "الـ Topic-first كشف إن معنى السهم مش هو شكل السهم ولا نوع الملف. الـ Role-first أضاف اختبار قبل التسليم: افتح الـ PDF نفسه واتأكد إن القارئ لسه يقدر يعرف المقصود.",
+          "facts": [
+            [
+              "Vector PDF",
+              "5 Drawing Objects، من غير Raster Image. التلات Labels اتستخرجوا كـ Text."
+            ],
+            [
+              "Raster PDF",
+              "صورة واحدة، ولا Label من التلاتة اتستخرج كـ Text."
+            ],
+            [
+              "Caption",
+              "اتستخرج كـ Text في النسختين؛ لأنه نص مستقل عن الرسم."
+            ]
+          ],
+          "sources": [
+            "files",
+            "diagram-test"
+          ]
+        },
+        {
+          "title": "See it in engineering work",
+          "intro": "الرسم ممكن يوضح علاقة جوّه Design Drawings، لكن الـ Deliverable ده له غرض ومسؤولية تسليم مختلفين.",
+          "records": [
+            "drawing"
+          ],
+          "cross": [
+            "hvac"
+          ]
+        }
+      ],
+      "limits": "الأرقام من اختبار حالة واحدة، مش قاعدة لكل PDF Exporter. ما اختبرناش OCR في التجربة دي. Flowchart وSchematic مش متعمدين هنا كهيكل تصنيف نهائي."
+    }
+  ]
+}
